@@ -832,6 +832,11 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
           </div>
         </div>
         <div class="fld"><label>Bearing length l<sub>b</sub> (in)</label><input type="number" id="wlb" value="3.5" step="0.5"></div>
+        <div class="g2" style="margin-top:4px;">
+          <div class="fld"><label>φ<sub>b</sub> bending override</label><input type="number" id="wphi" value="0.85" step="0.01" min="0.01" max="1.0"></div>
+          <div class="fld"><label>M<sub>n</sub> override (k·ft, 0=auto)</label><input type="number" id="wMn_override" value="0" step="1" min="0" title="Enter a value to override the computed Mn. Leave 0 to use the calculated section capacity."></div>
+        </div>
+        <div class="note" style="margin-top:-4px;">φ default = 0.85 per NDS T2.3.6. Set M<sub>n</sub> &gt; 0 to enter a given nominal capacity directly.</div>
       </div>
       <!-- Steel -->
       <div id="adv-steel" style="display:none;">
@@ -851,10 +856,19 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
           <div class="fld"><label>b<sub>f</sub> (in)</label><input type="number" id="sbf" value="6.52"></div>
           <div class="fld"><label>t<sub>f</sub> (in)</label><input type="number" id="stf" value="0.44" step="0.001"></div>
         </div>
+        <div class="g2" style="margin-top:4px;">
+          <div class="fld"><label>φ<sub>b</sub> bending override</label><input type="number" id="sphi" value="0.90" step="0.01" min="0.01" max="1.0"></div>
+          <div class="fld"><label>M<sub>n</sub> override (k·ft, 0=auto)</label><input type="number" id="sMn_override" value="0" step="1" min="0" title="Enter a value to override the computed Mn. Leave 0 to use the calculated section capacity."></div>
+        </div>
+        <div class="note" style="margin-top:-4px;">φ default = 0.90 per AISC Ch.F. Set M<sub>n</sub> &gt; 0 to enter a given nominal capacity directly.</div>
       </div>
       <!-- Concrete -->
       <div id="adv-conc" style="display:none;">
-        <div class="fld"><label>φ<sub>b</sub> (ACI 21.2.1)</label><input type="number" id="cphi" value="0.90" step="0.01"></div>
+        <div class="g2">
+          <div class="fld"><label>φ<sub>b</sub> (ACI 21.2.1)</label><input type="number" id="cphi" value="0.90" step="0.01" min="0.01" max="1.0"></div>
+          <div class="fld"><label>M<sub>n</sub> override (k·ft, 0=auto)</label><input type="number" id="cMn_override" value="0" step="1" min="0" title="Enter a value to override the computed Mn. Leave 0 to use the calculated section capacity."></div>
+        </div>
+        <div class="note" style="margin-top:-4px;">φ default = 0.90 per ACI 21.2.1. Set M<sub>n</sub> &gt; 0 to enter a given nominal moment capacity directly.</div>
       </div>
     </div>
   </div>
@@ -2206,7 +2220,11 @@ function calcWood(span,wu,pts,Mu,Vu,gc,effSup){
   const Fbn=Fb*NDS_KF.Fb*NDS_phi.Fb*lam*CF;
   const Fvn=Fv*NDS_KF.Fv*NDS_phi.Fv*lam;
   const Fcpn=Fcp*NDS_KF.Fcp*NDS_phi.Fcp;
-  const phiMn_lbin=Fbn*sec.S, phiMn=phiMn_lbin/12000;
+  const phiOverride=v('wphi'); const phi_b_w=phiOverride>0?phiOverride:NDS_phi.Fb;
+  const MnOverride_w=v('wMn_override');
+  const phiMn_lbin_calc=Fbn*sec.S;
+  const phiMn_lbin=MnOverride_w>0 ? phi_b_w*MnOverride_w*12000 : (phiOverride>0 ? phi_b_w*(Fbn/NDS_phi.Fb)*sec.S : phiMn_lbin_calc);
+  const phiMn=phiMn_lbin/12000;
   const phiVn_lb=Fvn*(2/3)*sec.A, phiVn=phiVn_lb/1000;
   const bendOK=Mu_lbin<=phiMn_lbin, shearOK=Vu*1000<=phiVn_lb;
   const spanIn=span*12, deflAllow=spanIn/tlR;
@@ -2246,7 +2264,11 @@ function calcSteel(span,wu,pts,Mu,Vu,gc,effSup){
   const nom=el('ssec').value, E_s=29000;
   const lam_pf=0.38*Math.sqrt(E_s/Fy), bf_2tf=bf/(2*tf);
   const flangeClass=bf_2tf<=lam_pf?'Compact':'Noncompact';
-  const Mn=Fy*Zx, phiMn_kin=0.90*Mn, phiMn=phiMn_kin/12;
+  const Mn_calc=Fy*Zx;
+  const phi_b_s=v('sphi')||0.90;
+  const MnOverride_s=v('sMn_override');
+  const Mn=MnOverride_s>0 ? MnOverride_s*12 : Mn_calc;
+  const phiMn_kin=phi_b_s*Mn, phiMn=phiMn_kin/12;
   const Aw=d*tw, phiVn=0.6*Fy*Aw;
   const Mu_kin=Mu*12, bendOK=Mu_kin<=phiMn_kin, shearOK=Vu<=phiVn;
   const EI=E_s*Ix, spanIn=span*12, deflAllow=spanIn/360;
@@ -2258,7 +2280,7 @@ function calcSteel(span,wu,pts,Mu,Vu,gc,effSup){
     {type:'info',title:'Step 2 — Section classification (AISC T.B4.1b)',
      math:`bᶠ/(2tᶠ) = ${bf_2tf.toFixed(2)}  |  λ_pf = ${lam_pf.toFixed(2)}\nFlange: ${flangeClass}`,result:''},
     {type:'info',title:'Step 3 — Flexural strength (AISC F2)',
-     math:`Mₙ = Fᵧ×Zₓ = ${Fy}×${Zx} = ${Mn.toFixed(0)} k·in\nφMₙ = 0.90×${Mn.toFixed(0)} = ${phiMn_kin.toFixed(0)} k·in = ${phiMn.toFixed(2)} k·ft`,result:''},
+     math:`Mₙ = ${MnOverride_s>0?`Given override: ${MnOverride_s.toFixed(1)} k·ft = ${Mn.toFixed(0)} k·in`:`Fᵧ×Zₓ = ${Fy}×${Zx} = ${Mn.toFixed(0)} k·in`}\nφ = ${phi_b_s.toFixed(2)}${phi_b_s!==0.90?' (user override)':' (AISC Ch.F default)'}\nφMₙ = ${phi_b_s.toFixed(2)}×${Mn.toFixed(0)} = ${phiMn_kin.toFixed(0)} k·in = ${phiMn.toFixed(2)} k·ft`,result:''},
     {type:bendOK?'pass':'fail',title:'Step 4 — Bending: Mᵤ ≤ φMₙ',
      math:`Mᵤ = ${Mu_kin.toFixed(2)} k·in  |  φMₙ = ${phiMn_kin.toFixed(2)} k·in`,
      result:bendOK?`<span class="pok">Mᵤ ≤ φMₙ ✓</span>`:`<span class="pfail">FAIL — select heavier section</span>`},
@@ -2277,10 +2299,13 @@ function calcSteel(span,wu,pts,Mu,Vu,gc,effSup){
 
 function calcConc(span,wu,pts,Mu,Vu,gc,effSup){
   if(!effSup) effSup=SUP;
-  const fc=v('cfc'),fy=v('cfy'),phi=v('cphi'),bw=v('cbw'),h=v('ch'),d=v('cd'),As=v('cAs');
+  const fc=v('cfc'),fy=v('cfy'),phi=v('cphi')||0.90,bw=v('cbw'),h=v('ch'),d=v('cd'),As=v('cAs');
   const Mu_kin=Mu*12, beta1=fc<=4000?0.85:Math.max(0.65,0.85-0.05*(fc-4000)/1000);
   const a=As*(fy/1000)/(0.85*(fc/1000)*bw);
-  const Mn_kin=As*(fy/1000)*(d-a/2), phiMn_kin=phi*Mn_kin, phiMn=phiMn_kin/12;
+  const Mn_kin_calc=As*(fy/1000)*(d-a/2);
+  const MnOverride_c=v('cMn_override');
+  const Mn_kin=MnOverride_c>0 ? MnOverride_c*12 : Mn_kin_calc;
+  const phiMn_kin=phi*Mn_kin, phiMn=phiMn_kin/12;
   const bendOK=Mu_kin<=phiMn_kin;
   const Vc=2*Math.sqrt(fc)*bw*d/1000, phiVc=0.75*Vc, shearOK=Vu<=phiVc;
   const Ec=33*Math.pow(145,1.5)*Math.sqrt(fc)/1000;
@@ -2297,7 +2322,7 @@ function calcConc(span,wu,pts,Mu,Vu,gc,effSup){
      math:`Aₛ,min = ${As_min.toFixed(3)} in²  |  Aₛ = ${As} in²`,
      result:asOK?`<span class="pok">Aₛ ≥ Aₛ,min ✓</span>`:`<span class="pfail">FAIL — increase Aₛ</span>`},
     {type:'info',title:'Step 3 — Flexural capacity (ACI 22.2)',
-     math:`β₁ = ${beta1.toFixed(3)}\na = Aₛ·fᵧ/(0.85·f′c·bw) = ${a.toFixed(3)} in\nMₙ = Aₛ·fᵧ·(dₑff−a/2) = ${Mn_kin.toFixed(2)} k·in\nφMₙ = ${phiMn.toFixed(2)} k·ft`,result:''},
+     math:`β₁ = ${beta1.toFixed(3)}\na = Aₛ·fᵧ/(0.85·f′c·bw) = ${a.toFixed(3)} in\n${MnOverride_c>0?`Mₙ = Given override: ${MnOverride_c.toFixed(1)} k·ft = ${Mn_kin.toFixed(2)} k·in`:`Mₙ = Aₛ·fᵧ·(dₑff−a/2) = ${Mn_kin_calc.toFixed(2)} k·in`}\nφ = ${phi.toFixed(2)}${phi!==0.90?' (user override)':' (ACI 21.2.1 default)'}\nφMₙ = ${phi.toFixed(2)}×${Mn_kin.toFixed(2)} = ${phiMn_kin.toFixed(2)} k·in = ${phiMn.toFixed(2)} k·ft`,result:''},
     {type:bendOK?'pass':'fail',title:'Step 4 — Bending: Mᵤ ≤ φMₙ',
      math:`Mᵤ = ${Mu_kin.toFixed(2)} k·in  |  φMₙ = ${phiMn_kin.toFixed(2)} k·in`,
      result:bendOK?`<span class="pok">Mᵤ ≤ φMₙ ✓</span>`:`<span class="pfail">FAIL — increase Aₛ or dₑff</span>`},
