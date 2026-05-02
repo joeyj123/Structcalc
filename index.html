@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- saved from url=(0053)file:///C:/Users/Joeyj/Downloads/structcalc_v5_1.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StructCalc — LRFD Beam Design</title>
-<link href="./StructCalc — LRFD Beam Design_files/css2" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -29,6 +29,65 @@
   --rl:10px;
   --lw:300px;
 }
+/* ── DARK MODE ── */
+body.dark{
+  --bg:#1e1e1e;
+  --surf:#252525;
+  --surf2:#2e2e2e;
+  --rule:#3a3a3a;
+  --rule2:#4a4a4a;
+  --ink:#e8e6e0;
+  --ink2:#a8a6a0;
+  --ink3:#6a6866;
+  --blue:#4a9fd4;
+  --blue-l:#1a2f3f;
+  --blue-m:#2a5a7a;
+  --green:#5ab04a;
+  --green-l:#1a2e18;
+  --red:#d46060;
+  --red-l:#2e1818;
+  --amber:#d4924a;
+  --amber-l:#2e2010;
+}
+body.dark .topbar{background:#141414;}
+body.dark input[type=range]{background:#3a3a3a;}
+body.dark .mat-pill.wood{background:#2e1e0e;color:#c4a478;border-color:#5c3a18;}
+body.dark .mat-pill.steel{background:#1a2f3f;color:#7aaed0;border-color:#2a5a7a;}
+body.dark .mat-pill.conc{background:#282828;color:#a0a0a0;border-color:#4a4a4a;}
+body.dark .sup-btn.active{background:#1a2f3f;border-color:#4a9fd4;}
+body.dark .sup-btn.active span{color:#4a9fd4;}
+body.dark .load-badge.udl{background:#1a2f3f;color:#7aaed0;}
+body.dark .load-badge.pt{background:#2e2010;color:#d4924a;}
+body.dark .load-badge.mom{background:#1a2e18;color:#5ab04a;}
+body.dark .add-btn:hover{background:#1a2f3f;border-color:#2a5a7a;color:#4a9fd4;}
+body.dark .combo-val{color:#4a9fd4;}
+body.dark .rtab.active{color:#4a9fd4;border-bottom-color:#4a9fd4;}
+body.dark .step-item.pass{border-left-color:#5ab04a;}
+body.dark .step-item.fail{border-left-color:#d46060;}
+body.dark .step-item.info{border-left-color:#4a9fd4;}
+body.dark .pok{color:#5ab04a;}
+body.dark .pfail{color:#d46060;}
+body.dark .neutral{color:#4a9fd4;}
+body.dark .verdict-box.safe{background:#1a2e18;color:#8fd47a;border-color:#3a5e30;}
+body.dark .verdict-box.unsafe{background:#2e1818;color:#d48080;border-color:#5e3030;}
+body.dark .sum-pass{color:#5ab04a;}
+body.dark .sum-fail{color:#d46060;}
+body.dark .sum-neutral{color:#4a9fd4;}
+body.dark .sugg-item{background:#2e2010;border-left-color:#d4924a;}
+body.dark .sugg-item.tried{background:#2a2a2a;border-left-color:#3a3a3a;}
+body.dark .sugg-title{color:#d4924a;}
+body.dark .pass{color:#5ab04a;}
+body.dark .fail{color:#d46060;}
+body.dark .run-btn{background:#4a9fd4;}
+body.dark .fld input,.dark .fld select{background:#2e2e2e;border-color:#3a3a3a;color:#e8e6e0;}
+body.dark .load-input{background:#2e2e2e;border-color:#3a3a3a;color:#e8e6e0;}
+/* Dark mode appearance toggle style */
+.appear-toggle{display:flex;background:rgba(255,255,255,.12);border-radius:20px;overflow:hidden;}
+.appear-toggle button{padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.55);background:none;border:none;cursor:pointer;transition:all .12s;letter-spacing:.04em;}
+.appear-toggle button.active{background:rgba(255,255,255,.18);color:#fff;}
+/* Custom support ends */
+.csup-wrap{display:none;margin-top:8px;}
+.csup-wrap.visible{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 html,body{height:100%;font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--ink);overflow:hidden;}
 
 /* ── APP SHELL ── */
@@ -92,17 +151,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .sup-btn span{font-size:8px;color:var(--ink3);letter-spacing:.04em;}
 .sup-btn.active span{color:var(--blue);}
 
-/* Load cards */
+/* Load card labeled inputs */
 .load-list{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
-.load-card{background:var(--surf2);border:1px solid var(--rule);border-radius:var(--r);padding:7px 9px;display:flex;align-items:center;gap:7px;}
-.load-badge{font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;flex-shrink:0;letter-spacing:.04em;}
+.load-card{background:var(--surf2);border:1px solid var(--rule);border-radius:var(--r);padding:7px 9px;display:flex;align-items:flex-start;gap:7px;}
+.load-badge{font-size:9px;font-weight:500;padding:2px 6px;border-radius:3px;flex-shrink:0;letter-spacing:.04em;margin-top:14px;}
 .load-badge.udl{background:var(--blue-l);color:#0c3d6e;}
 .load-badge.pt{background:var(--amber-l);color:#5a3a0a;}
 .load-badge.mom{background:var(--green-l);color:#1a3a0f;}
-.load-inputs{display:flex;gap:5px;flex:1;min-width:0;}
-.load-input{flex:1;min-width:0;padding:4px 6px;font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid var(--rule);border-radius:4px;background:var(--surf);color:var(--ink);}
+.load-inputs{display:flex;gap:5px;flex:1;min-width:0;flex-wrap:wrap;}
+.load-field{display:flex;flex-direction:column;gap:2px;flex:1;min-width:52px;}
+.load-field-lbl{font-size:8px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.load-input{width:100%;padding:4px 6px;font-family:'JetBrains Mono',monospace;font-size:10px;border:1px solid var(--rule);border-radius:4px;background:var(--surf);color:var(--ink);}
 .load-input:focus{outline:none;border-color:var(--blue);}
-.load-del{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:13px;padding:2px 4px;border-radius:3px;line-height:1;transition:color .12s;}
+.load-del{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:13px;padding:2px 4px;border-radius:3px;line-height:1;transition:color .12s;margin-top:12px;}
 .load-del:hover{color:var(--red);}
 .add-load-row{display:flex;gap:5px;}
 .add-btn{flex:1;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:5px 4px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surf);color:var(--ink2);cursor:pointer;text-align:center;transition:all .12s;letter-spacing:.02em;}
@@ -177,10 +238,47 @@ canvas{display:block;width:100%;}
 .mem-row{font-size:9px;color:var(--ink3);padding:4px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;}
 .mem-row:last-child{border-bottom:none;}
 
-/* ── SUPPORT LOCATION INPUTS ── */
+/* ── ADVANCED LOAD TYPE ── */
+.adv-load-wrap{background:var(--surf2);border:1px solid var(--rule);border-radius:var(--r);padding:9px 11px;margin-bottom:8px;}
+.adv-load-title{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;}
+.pt-slider-row{display:flex;align-items:center;gap:6px;margin-top:4px;}
+.pt-slider-row input[type=range]{flex:1;}
+.pt-slider-val{font-size:10px;font-weight:500;color:var(--blue);min-width:36px;text-align:right;}
+.adv-fld-group{display:none;}
+.adv-fld-group.visible{display:block;}
+body.dark .adv-load-wrap{background:var(--surf2);border-color:var(--rule);}
+.adv-add-beam-btn{width:100%;margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:8px;border:1px solid var(--green);border-radius:var(--r);background:var(--green-l);color:var(--green);cursor:pointer;text-align:center;transition:all .13s;letter-spacing:.04em;}
+.adv-add-beam-btn:hover{background:var(--green);color:#fff;}
+body.dark .adv-add-beam-btn{border-color:#5ab04a;background:#1a2e18;color:#5ab04a;}
+body.dark .adv-add-beam-btn:hover{background:#5ab04a;color:#fff;}
+.load-badge.adv{background:var(--green-l);color:var(--green);}
+body.dark .load-badge.adv{background:#1a2e18;color:#5ab04a;}
+/* Load type popup menu */
+.load-type-menu-wrap{position:relative;margin-bottom:8px;}
+.load-type-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:200;overflow:hidden;display:none;}
+.load-type-menu.open{display:block;}
+.load-type-menu-item{padding:8px 12px;font-size:10px;font-weight:500;cursor:pointer;color:var(--ink2);letter-spacing:.02em;transition:background .1s;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);}
+.load-type-menu-item:last-child{border-bottom:none;}
+.load-type-menu-item:hover{background:var(--blue-l);color:var(--blue);}
+.load-type-menu-item .lm-icon{font-size:12px;width:16px;text-align:center;flex-shrink:0;}
+.load-type-menu-item .lm-cat{font-size:8px;color:var(--ink3);font-weight:400;margin-left:auto;}
+.ltm-add-btn{width:100%;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:7px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surf);color:var(--ink2);cursor:pointer;text-align:center;transition:all .12s;letter-spacing:.04em;}
+.ltm-add-btn:hover{background:var(--blue-l);border-color:var(--blue-m);color:var(--blue);}
+body.dark .load-type-menu{background:var(--surf);border-color:var(--rule);box-shadow:0 6px 24px rgba(0,0,0,.4);}
+body.dark .load-type-menu-item:hover{background:var(--blue-l);}
+
 .sup-loc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
 
-/* ── CUSTOM DEFLECTION ── */
+/* ── BEAM SETUP SECTION ── */
+.setup-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;font-size:9px;font-weight:500;letter-spacing:.04em;background:var(--blue-l);color:var(--blue);border:1px solid var(--blue-m);margin-bottom:8px;}
+.setup-summary{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px;}
+.setup-sum-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:5px 8px;}
+.setup-sum-lbl{font-size:8px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px;}
+.setup-sum-val{font-size:10px;font-weight:500;color:var(--ink);}
+.custom-unit-fields{display:none;margin-top:8px;}
+.custom-unit-fields.visible{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+body.dark .setup-sum-card{background:var(--surf);border-color:var(--rule);}
+
 .custom-defl-fields{display:none;margin-top:8px;}
 .custom-defl-fields.visible{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 
@@ -209,8 +307,12 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
   <div class="brand">Struct<em>Calc</em> <span style="opacity:.3;margin:0 6px;">|</span> <span style="font-size:10px;opacity:.45;letter-spacing:.06em;">LRFD BEAM DESIGN</span></div>
   <div class="topbar-right">
     <div class="unit-toggle">
-      <button id="us-btn" class="active" onclick="setUnit(&#39;us&#39;)">US</button>
-      <button id="si-btn" onclick="setUnit(&#39;si&#39;)">SI</button>
+      <button id="us-btn" class="active" onclick="setUnit('us')">US</button>
+      <button id="si-btn" onclick="setUnit('si')">SI</button>
+    </div>
+    <div class="appear-toggle">
+      <button id="light-btn" class="active" onclick="setAppearance('light')">☀ Light</button>
+      <button id="dark-btn" onclick="setAppearance('dark')">☾ Dark</button>
     </div>
     <button class="run-btn" onclick="runDesign()">▶ RUN DESIGN</button>
   </div>
@@ -222,6 +324,111 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
 <div class="left">
 <div class="left-scroll">
 
+  <!-- 0. BEAM SETUP -->
+  <div class="acc">
+    <div class="acc-hd" onclick="toggleAcc(this)">
+      <span class="acc-hd-title">Beam Setup</span>
+      <span class="acc-hd-arrow open">▶</span>
+    </div>
+    <div class="acc-body open">
+      <div class="setup-summary" id="setup-summary">
+        <div class="setup-sum-card"><div class="setup-sum-lbl">Units</div><div class="setup-sum-val" id="ss-units">US Customary</div></div>
+        <div class="setup-sum-card"><div class="setup-sum-lbl">Material</div><div class="setup-sum-val" id="ss-mat">Wood</div></div>
+        <div class="setup-sum-card"><div class="setup-sum-lbl">Span</div><div class="setup-sum-val" id="ss-span">20 ft</div></div>
+        <div class="setup-sum-card"><div class="setup-sum-lbl">Support</div><div class="setup-sum-val" id="ss-sup">Simply Supported</div></div>
+      </div>
+
+      <div class="fld">
+        <label>Unit system</label>
+        <select id="setup-units" onchange="onSetupUnitsChange()">
+          <option value="us">US Customary (ft, kips, k/ft)</option>
+          <option value="si">SI Metric (m, kN, kN/m)</option>
+          <option value="custom">Custom units</option>
+        </select>
+      </div>
+      <div class="custom-unit-fields" id="custom-unit-fields">
+        <div class="fld"><label>Length unit label</label><input type="text" id="cu-len" value="ft" oninput="applyCustomUnits()"></div>
+        <div class="fld"><label>Force unit label</label><input type="text" id="cu-frc" value="kips" oninput="applyCustomUnits()"></div>
+        <div class="fld"><label>Dist. load unit label</label><input type="text" id="cu-dst" value="k/ft" oninput="applyCustomUnits()"></div>
+        <div class="fld"><label>Moment unit label</label><input type="text" id="cu-mom" value="k·ft" oninput="applyCustomUnits()"></div>
+      </div>
+
+      <div class="fld">
+        <label>Beam material</label>
+        <select id="setup-mat" onchange="onSetupMatChange()">
+          <option value="wood">Wood (NDS)</option>
+          <option value="steel">Steel (AISC)</option>
+          <option value="conc">Concrete (ACI)</option>
+          <option value="custom">Custom (enter E, Fy)</option>
+        </select>
+      </div>
+      <div id="setup-custom-mat" style="display:none;">
+        <div class="g2">
+          <div class="fld"><label>E (modulus, ksi)</label><input type="number" id="setup-E" value="29000" step="100"></div>
+          <div class="fld"><label>F<sub>y</sub> (yield, ksi)</label><input type="number" id="setup-Fy" value="50" step="1"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label>Beam section</label>
+        <select id="setup-sec" onchange="onSetupSecChange()">
+          <option value="w">W-shape (standard)</option>
+          <option value="rect">Rectangular</option>
+          <option value="custom">Custom (enter b, d, I, S)</option>
+        </select>
+      </div>
+      <div id="setup-custom-sec" style="display:none;">
+        <div class="g2">
+          <div class="fld"><label>Width b (in)</label><input type="number" id="setup-b" value="6" step="0.5"></div>
+          <div class="fld"><label>Depth d (in)</label><input type="number" id="setup-d" value="12" step="0.5"></div>
+        </div>
+        <div class="g2">
+          <div class="fld"><label>I<sub>x</sub> (in⁴)</label><input type="number" id="setup-I" value="864" step="1"></div>
+          <div class="fld"><label>S<sub>x</sub> (in³)</label><input type="number" id="setup-S" value="144" step="1"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label id="setup-span-lbl">Beam length (ft)</label>
+        <input type="number" id="setup-span" value="20" step="0.5" min="0.5" oninput="onSetupSpanChange()">
+      </div>
+
+      <div class="fld">
+        <label>Support condition</label>
+        <select id="setup-sup" onchange="onSetupSupChange()">
+          <option value="ss">Simply Supported (pin–roller)</option>
+          <option value="fixed">Fixed–Fixed</option>
+          <option value="cant">Cantilever (fixed–free)</option>
+          <option value="propped">Propped Cantilever (fixed–roller)</option>
+          <option value="overhang">Overhanging beam</option>
+          <option value="custom">Custom (choose each end)</option>
+        </select>
+      </div>
+      <div id="setup-custom-sup" style="display:none;">
+        <div class="g2">
+          <div class="fld">
+            <label>Left support</label>
+            <select id="setup-sup-L">
+              <option value="fixed">Fixed</option>
+              <option value="pin">Pin</option>
+              <option value="roller">Roller</option>
+              <option value="free">Free</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>Right support</label>
+            <select id="setup-sup-R">
+              <option value="roller" selected>Roller</option>
+              <option value="pin">Pin</option>
+              <option value="fixed">Fixed</option>
+              <option value="free">Free</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 1. MATERIAL -->
   <div class="acc">
     <div class="acc-hd" onclick="toggleAcc(this)">
@@ -230,13 +437,13 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
     </div>
     <div class="acc-body open">
       <div class="mat-pills">
-        <div class="mat-pill wood" id="pill-wood" onclick="setMat(&#39;wood&#39;)">Wood</div>
-        <div class="mat-pill" id="pill-steel" onclick="setMat(&#39;steel&#39;)">Steel</div>
-        <div class="mat-pill" id="pill-conc" onclick="setMat(&#39;conc&#39;)">Concrete</div>
+        <div class="mat-pill wood" id="pill-wood" onclick="setMat('wood')">Wood</div>
+        <div class="mat-pill" id="pill-steel" onclick="setMat('steel')">Steel</div>
+        <div class="mat-pill" id="pill-conc" onclick="setMat('conc')">Concrete</div>
       </div>
 
       <!-- Wood species/grade -->
-      <div id="wood-fields" style="">
+      <div id="wood-fields">
         <div class="g2">
           <div class="fld"><label>Species</label>
             <select id="wsp" onchange="onWoodChg()">
@@ -249,7 +456,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
           <div class="fld"><label>Grade</label>
             <select id="wgr" onchange="onWoodChg()">
               <option value="ss">Sel. Structural</option>
-              <option value="1b" selected="">No. 1 &amp; Btr</option>
+              <option value="1b" selected>No. 1 &amp; Btr</option>
               <option value="1">No. 1</option>
               <option value="2">No. 2</option>
               <option value="3">No. 3</option>
@@ -264,7 +471,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
             <option value="3x10">3×10</option><option value="3x12">3×12</option>
             <option value="3x14">3×14</option><option value="4x8">4×8</option>
             <option value="4x10">4×10</option><option value="4x12">4×12</option>
-            <option value="4x14" selected="">4×14</option><option value="4x16">4×16</option>
+            <option value="4x14" selected>4×14</option><option value="4x16">4×16</option>
             <option value="6x10">6×10</option><option value="6x12">6×12</option>
             <option value="6x14">6×14</option>
           </select>
@@ -272,22 +479,22 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
       </div>
 
       <!-- Steel -->
-      <div id="steel-fields" style="display: none;">
+      <div id="steel-fields" style="display:none;">
         <div class="g2">
           <div class="fld"><label>Family</label>
             <select id="sfam" onchange="fillSteelSecs()">
               <option value="W8">W8</option><option value="W10">W10</option>
-              <option value="W12" selected="">W12</option><option value="W14">W14</option>
+              <option value="W12" selected>W12</option><option value="W14">W14</option>
               <option value="W16">W16</option><option value="W18">W18</option>
               <option value="W21">W21</option><option value="W24">W24</option>
             </select>
           </div>
           <div class="fld"><label>Section</label>
-            <select id="ssec" onchange="onSteelSec()"><option value="W12×26">W12×26</option><option value="W12×30">W12×30</option><option value="W12×35">W12×35</option><option value="W12×50">W12×50</option><option value="W12×65">W12×65</option></select>
+            <select id="ssec" onchange="onSteelSec()"></select>
           </div>
         </div>
         <div class="fld"><label>Steel grade</label>
-          <select id="sgrade" onchange="document.getElementById(&#39;sFy&#39;).value=this.value">
+          <select id="sgrade" onchange="document.getElementById('sFy').value=this.value">
             <option value="50">A992/A572 Gr.50 — Fy=50ksi</option>
             <option value="36">A36 — Fy=36ksi</option>
           </select>
@@ -295,7 +502,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
       </div>
 
       <!-- Concrete -->
-      <div id="conc-fields" style="display: none;">
+      <div id="conc-fields" style="display:none;">
         <div class="g2">
           <div class="fld"><label>b<sub>w</sub> (in)</label><input type="number" id="cbw" value="14"></div>
           <div class="fld"><label>h (in)</label><input type="number" id="ch" value="24"></div>
@@ -330,25 +537,52 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
 
       <div style="font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;">Support condition</div>
       <div class="sup-row" id="sup-row">
-        <div class="sup-btn" data-sup="ss" onclick="setSup(&#39;ss&#39;)">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="3" y="8" width="24" height="4" rx="1" fill="#b8b4a8"></rect><polygon points="3,12 9,18 15,12" fill="none" stroke="#3d3d3d" stroke-width="1.2"></polygon><polygon points="15,12 21,18 27,12" fill="none" stroke="#5a5a5a" stroke-width="1.2"></polygon></svg>
+        <div class="sup-btn active" data-sup="ss" onclick="setSup('ss')">
+          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="3" y="8" width="24" height="4" rx="1" fill="#b8b4a8"/><polygon points="3,12 9,18 15,12" fill="none" stroke="#3d3d3d" stroke-width="1.2"/><polygon points="15,12 21,18 27,12" fill="none" stroke="#5a5a5a" stroke-width="1.2"/></svg>
           <span>S.S.</span>
         </div>
-        <div class="sup-btn active" data-sup="cant" onclick="setSup(&#39;cant&#39;)">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="5" height="12" rx="1" fill="#3d3d3d"></rect><rect x="5" y="8" width="24" height="4" rx="1" fill="#b8b4a8"></rect></svg>
+        <div class="sup-btn" data-sup="cant" onclick="setSup('cant')">
+          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="5" height="12" rx="1" fill="#3d3d3d"/><rect x="5" y="8" width="24" height="4" rx="1" fill="#b8b4a8"/></svg>
           <span>Cant.</span>
         </div>
-        <div class="sup-btn" data-sup="fixed" onclick="setSup(&#39;fixed&#39;)">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="4" height="12" rx="1" fill="#3d3d3d"></rect><rect x="4" y="8" width="22" height="4" rx="1" fill="#b8b4a8"></rect><rect x="26" y="3" width="4" height="12" rx="1" fill="#3d3d3d"></rect></svg>
+        <div class="sup-btn" data-sup="fixed" onclick="setSup('fixed')">
+          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="4" height="12" rx="1" fill="#3d3d3d"/><rect x="4" y="8" width="22" height="4" rx="1" fill="#b8b4a8"/><rect x="26" y="3" width="4" height="12" rx="1" fill="#3d3d3d"/></svg>
           <span>Fixed</span>
         </div>
-        <div class="sup-btn" data-sup="propped" onclick="setSup(&#39;propped&#39;)">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="4" height="12" rx="1" fill="#3d3d3d"></rect><rect x="4" y="8" width="22" height="4" rx="1" fill="#b8b4a8"></rect><polygon points="26,12 30,18 22,18" fill="none" stroke="#5a5a5a" stroke-width="1.1"></polygon></svg>
+        <div class="sup-btn" data-sup="propped" onclick="setSup('propped')">
+          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="0" y="3" width="4" height="12" rx="1" fill="#3d3d3d"/><rect x="4" y="8" width="22" height="4" rx="1" fill="#b8b4a8"/><polygon points="26,12 30,18 22,18" fill="none" stroke="#5a5a5a" stroke-width="1.1"/></svg>
           <span>Propped</span>
         </div>
-        <div class="sup-btn" data-sup="overhang" onclick="setSup(&#39;overhang&#39;)">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="8" width="26" height="4" rx="1" fill="#b8b4a8" opacity="0.6"></rect><polygon points="5,12 10,18 0,18" fill="none" stroke="#3d3d3d" stroke-width="1.1"></polygon><polygon points="20,12 26,18 14,18" fill="none" stroke="#5a5a5a" stroke-width="1.1"></polygon></svg>
+        <div class="sup-btn" data-sup="overhang" onclick="setSup('overhang')">
+          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="8" width="26" height="4" rx="1" fill="#b8b4a8" opacity="0.6"/><polygon points="5,12 10,18 0,18" fill="none" stroke="#3d3d3d" stroke-width="1.1"/><polygon points="20,12 26,18 14,18" fill="none" stroke="#5a5a5a" stroke-width="1.1"/></svg>
           <span>Overhang</span>
+        </div>
+      </div>
+
+      <!-- Custom Support Ends (optional, additive) -->
+      <div class="fld" style="margin-top:6px;">
+        <label>Support end type</label>
+        <select id="sup-end-mode" onchange="onSupEndModeChange()">
+          <option value="preset">Use preset above</option>
+          <option value="custom">Custom support ends</option>
+        </select>
+      </div>
+      <div class="csup-wrap" id="csup-wrap">
+        <div class="fld">
+          <label>Left end</label>
+          <select id="sup-left" onchange="drawBeamDiagram()">
+            <option value="pin">Pin</option>
+            <option value="roller">Roller</option>
+            <option value="fixed">Fixed</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Right end</label>
+          <select id="sup-right" onchange="drawBeamDiagram()">
+            <option value="roller" selected>Roller</option>
+            <option value="pin">Pin</option>
+            <option value="fixed">Fixed</option>
+          </select>
         </div>
       </div>
 
@@ -382,19 +616,161 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
       <span class="acc-hd-arrow open">▶</span>
     </div>
     <div class="acc-body open">
-      <div class="load-list" id="load-list"><div class="load-card"><span class="load-badge udl">UDL</span><div class="load-inputs"><input class="load-input" type="number" value="0.2" step="0.05" placeholder="D (klf)" oninput="updLoad(1,&#39;D&#39;,this.value)" title="Dead load">
-              <input class="load-input" type="number" value="0" step="0.05" placeholder="L (klf)" oninput="updLoad(1,&#39;L&#39;,this.value)" title="Live load"></div><button class="load-del" onclick="delLoad(1)" title="Delete">×</button></div><div class="load-card"><span class="load-badge pt">PT</span><div class="load-inputs"><input class="load-input" type="number" value="10" step="0.5" placeholder="P (kips)" oninput="updLoad(3,&#39;L&#39;,this.value)" title="Live point load">
-              <input class="load-input" type="number" value="10" step="0.5" placeholder="x (ft)" oninput="updLoad(3,&#39;x&#39;,this.value)" title="Distance from left"></div><button class="load-del" onclick="delLoad(3)" title="Delete">×</button></div><div class="load-card"><span class="load-badge pt">PT</span><div class="load-inputs"><input class="load-input" type="number" value="10" step="0.5" placeholder="P (kips)" oninput="updLoad(4,&#39;L&#39;,this.value)" title="Live point load">
-              <input class="load-input" type="number" value="10" step="0.5" placeholder="x (ft)" oninput="updLoad(4,&#39;x&#39;,this.value)" title="Distance from left"></div><button class="load-del" onclick="delLoad(4)" title="Delete">×</button></div></div>
-      <div class="add-load-row">
-        <div class="add-btn" onclick="addLoad(&#39;udl&#39;)">+ UDL</div>
-        <div class="add-btn" onclick="addLoad(&#39;pt&#39;)">+ Point</div>
-        <div class="add-btn" onclick="addLoad(&#39;mom&#39;)">+ Moment</div>
+      <div class="load-list" id="load-list"></div>
+      <div class="load-type-menu-wrap" id="load-type-menu-wrap">
+        <button class="ltm-add-btn" onclick="openLoadMenu(event)">+ Add Load</button>
+        <div class="load-type-menu" id="load-type-menu">
+          <div class="load-type-menu-item" onclick="addLoad('pt')"><span class="lm-icon">↓</span>Point Load<span class="lm-cat">standard</span></div>
+          <div class="load-type-menu-item" onclick="addLoad('udl')"><span class="lm-icon">▓</span>Uniform Load (UDL)<span class="lm-cat">standard</span></div>
+          <div class="load-type-menu-item" onclick="addLoad('mom')"><span class="lm-icon">↻</span>Moment Load<span class="lm-cat">standard</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('pt_double')"><span class="lm-icon">↓↓</span>Two Point Loads<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('udl_full')"><span class="lm-icon">≡</span>UDL — Full Span<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('udl_partial')"><span class="lm-icon">▤</span>UDL — Partial Span<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('tri_inc')"><span class="lm-icon">◿</span>Triangular (increasing)<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('tri_dec')"><span class="lm-icon">◺</span>Triangular (decreasing)<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('trap')"><span class="lm-icon">⬡</span>Trapezoidal Load<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('udl_overhang')"><span class="lm-icon">↦</span>UDL on Overhang<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('pt_overhang')"><span class="lm-icon">↧</span>Point Load on Overhang<span class="lm-cat">advanced</span></div>
+          <div class="load-type-menu-item" onclick="addAdvLoad('moment_loc')"><span class="lm-icon">⟳</span>Moment — Any Location<span class="lm-cat">advanced</span></div>
+        </div>
       </div>
+      <div class="add-load-row" style="display:none;">
+        <div class="add-btn" onclick="addLoad('udl')">+ UDL</div>
+        <div class="add-btn" onclick="addLoad('pt')">+ Point</div>
+        <div class="add-btn" onclick="addLoad('mom')">+ Moment</div>
+      </div>
+
+      <!-- Advanced Load Type Panel -->
+      <div class="adv-load-wrap" id="adv-load-wrap">
+        <div class="adv-load-title">Advanced load type</div>
+        <div class="fld" style="margin-bottom:7px;">
+          <label>Load type</label>
+          <select id="adv-load-type" onchange="onAdvLoadTypeChange()">
+            <option value="none">— Standard loads above —</option>
+            <option value="pt_single">Point Load (single, movable)</option>
+            <option value="pt_double">Two Point Loads</option>
+            <option value="udl_full">Uniform Load — Full Span</option>
+            <option value="udl_partial">Uniform Load — Partial Span</option>
+            <option value="tri_inc">Triangular Load (increasing L→R)</option>
+            <option value="tri_dec">Triangular Load (decreasing L→R)</option>
+            <option value="trap">Trapezoidal Load</option>
+            <option value="udl_overhang">UDL on Overhang</option>
+            <option value="pt_overhang">Point Load on Overhang</option>
+            <option value="moment_loc">Moment Load (any location)</option>
+          </select>
+        </div>
+
+        <!-- pt_single -->
+        <div class="adv-fld-group" id="adv-pt_single">
+          <div class="g2">
+            <div class="fld"><label>Dead P<sub>D</sub> (kips)</label><input type="number" id="adv-pt1-D" value="0" step="0.5" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Live P<sub>L</sub> (kips)</label><input type="number" id="adv-pt1-L" value="10" step="0.5" oninput="drawBeamDiagram()"></div>
+          </div>
+          <div class="fld"><label>Location x (ft)</label><input type="number" id="adv-pt1-x" value="10" step="0.5" min="0" oninput="syncAdvPtSlider('1')"></div>
+          <div class="pt-slider-row">
+            <input type="range" id="adv-pt1-xslider" min="0" max="20" value="10" step="0.5" oninput="syncAdvPtInput('1',this.value)">
+            <span class="pt-slider-val" id="adv-pt1-xval">10 ft</span>
+          </div>
+        </div>
+
+        <!-- pt_double -->
+        <div class="adv-fld-group" id="adv-pt_double">
+          <div class="g2">
+            <div class="fld"><label>P<sub>1</sub> live (kips)</label><input type="number" id="adv-pt2a-L" value="10" step="0.5" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>x<sub>1</sub> (ft)</label><input type="number" id="adv-pt2a-x" value="7" step="0.5" oninput="syncAdvPtSlider('2a')"></div>
+          </div>
+          <div class="pt-slider-row">
+            <input type="range" id="adv-pt2a-xslider" min="0" max="20" value="7" step="0.5" oninput="syncAdvPtInput('2a',this.value)">
+            <span class="pt-slider-val" id="adv-pt2a-xval">7 ft</span>
+          </div>
+          <div class="g2" style="margin-top:6px;">
+            <div class="fld"><label>P<sub>2</sub> live (kips)</label><input type="number" id="adv-pt2b-L" value="10" step="0.5" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>x<sub>2</sub> (ft)</label><input type="number" id="adv-pt2b-x" value="13" step="0.5" oninput="syncAdvPtSlider('2b')"></div>
+          </div>
+          <div class="pt-slider-row">
+            <input type="range" id="adv-pt2b-xslider" min="0" max="20" value="13" step="0.5" oninput="syncAdvPtInput('2b',this.value)">
+            <span class="pt-slider-val" id="adv-pt2b-xval">13 ft</span>
+          </div>
+        </div>
+
+        <!-- udl_full -->
+        <div class="adv-fld-group" id="adv-udl_full">
+          <div class="g2">
+            <div class="fld"><label>Dead w<sub>D</sub> (klf)</label><input type="number" id="adv-uf-D" value="0.2" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Live w<sub>L</sub> (klf)</label><input type="number" id="adv-uf-L" value="0.3" step="0.05" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- udl_partial -->
+        <div class="adv-fld-group" id="adv-udl_partial">
+          <div class="g2">
+            <div class="fld"><label>w<sub>L</sub> (klf)</label><input type="number" id="adv-up-L" value="0.3" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>w<sub>D</sub> (klf)</label><input type="number" id="adv-up-D" value="0.1" step="0.05" oninput="drawBeamDiagram()"></div>
+          </div>
+          <div class="g2">
+            <div class="fld"><label>Start a (ft)</label><input type="number" id="adv-up-a" value="4" step="0.5" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>End b (ft)</label><input type="number" id="adv-up-b" value="16" step="0.5" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- tri_inc -->
+        <div class="adv-fld-group" id="adv-tri_inc">
+          <div class="g2">
+            <div class="fld"><label>Peak w<sub>L</sub> (klf)</label><input type="number" id="adv-ti-L" value="0.4" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Peak w<sub>D</sub> (klf)</label><input type="number" id="adv-ti-D" value="0.1" step="0.05" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- tri_dec -->
+        <div class="adv-fld-group" id="adv-tri_dec">
+          <div class="g2">
+            <div class="fld"><label>Peak w<sub>L</sub> (klf)</label><input type="number" id="adv-td-L" value="0.4" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Peak w<sub>D</sub> (klf)</label><input type="number" id="adv-td-D" value="0.1" step="0.05" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- trap -->
+        <div class="adv-fld-group" id="adv-trap">
+          <div class="g2">
+            <div class="fld"><label>w<sub>1</sub> left (klf)</label><input type="number" id="adv-tr-w1" value="0.2" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>w<sub>2</sub> right (klf)</label><input type="number" id="adv-tr-w2" value="0.4" step="0.05" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- udl_overhang -->
+        <div class="adv-fld-group" id="adv-udl_overhang">
+          <div class="g2">
+            <div class="fld"><label>w<sub>L</sub> (klf)</label><input type="number" id="adv-uo-L" value="0.3" step="0.05" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Overhang a (ft)</label><input type="number" id="adv-uo-a" value="4" step="0.5" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- pt_overhang -->
+        <div class="adv-fld-group" id="adv-pt_overhang">
+          <div class="g2">
+            <div class="fld"><label>P<sub>L</sub> (kips)</label><input type="number" id="adv-po-L" value="10" step="0.5" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Overhang a (ft)</label><input type="number" id="adv-po-a" value="4" step="0.5" oninput="drawBeamDiagram()"></div>
+          </div>
+        </div>
+
+        <!-- moment_loc -->
+        <div class="adv-fld-group" id="adv-moment_loc">
+          <div class="g2">
+            <div class="fld"><label>M<sub>0</sub> (kip·ft)</label><input type="number" id="adv-ml-M" value="30" step="1" oninput="drawBeamDiagram()"></div>
+            <div class="fld"><label>Location x (ft)</label><input type="number" id="adv-ml-x" value="10" step="0.5" oninput="syncAdvPtSlider('ml')"></div>
+          </div>
+          <div class="pt-slider-row">
+            <input type="range" id="adv-ml-xslider" min="0" max="20" value="10" step="0.5" oninput="syncAdvPtInput('ml',this.value)">
+            <span class="pt-slider-val" id="adv-ml-xval">10 ft</span>
+          </div>
+        </div>
+
+      </div><!-- /adv-load-wrap -->
+      <button class="adv-add-beam-btn" onclick="addAdvLoadToBeam()" id="adv-add-beam-btn" style="display:none;">✓ Add Load to Beam</button>
       <div class="combo-box" id="combo-box">
         <div class="combo-lbl">Governing LRFD combo (ASCE 7-16)</div>
-        <div class="combo-val" id="combo-val">1.4D = 0.280 klf</div>
-        <div class="combo-sub" id="combo-sub">Factored wᵤ = 0.280 klf | 2 point load(s)</div>
+        <div class="combo-val" id="combo-val">Add loads to see combination</div>
+        <div class="combo-sub" id="combo-sub"></div>
       </div>
     </div>
   </div>
@@ -403,11 +779,11 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
   <div class="acc">
     <div class="acc-hd" onclick="toggleAcc(this)">
       <span class="acc-hd-title">Material properties <span style="opacity:.5;">(advanced)</span></span>
-      <span class="acc-hd-arrow open">▶</span>
+      <span class="acc-hd-arrow">▶</span>
     </div>
-    <div class="acc-body open">
+    <div class="acc-body">
       <!-- Wood -->
-      <div id="adv-wood" style="">
+      <div id="adv-wood">
         <div class="g2">
           <div class="fld"><label>F<sub>b</sub> (psi)</label><input type="number" id="wFb" value="1200"></div>
           <div class="fld"><label>F<sub>v</sub> (psi)</label><input type="number" id="wFv" value="180"></div>
@@ -421,7 +797,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
           <div class="fld"><label>λ (NDS App.N)</label>
             <select id="wlam">
               <option value="0.8">0.80 — Occ. live</option>
-              <option value="1.0" selected="">1.00 — D+L</option>
+              <option value="1.0" selected>1.00 — D+L</option>
               <option value="1.25">1.25 — Roof live</option>
               <option value="1.15">1.15 — Snow</option>
             </select>
@@ -430,7 +806,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
         <div class="fld"><label>Bearing length l<sub>b</sub> (in)</label><input type="number" id="wlb" value="3.5" step="0.5"></div>
       </div>
       <!-- Steel -->
-      <div id="adv-steel" style="display: none;">
+      <div id="adv-steel" style="display:none;">
         <div class="g2">
           <div class="fld"><label>F<sub>y</sub> (ksi)</label><input type="number" id="sFy" value="50"></div>
           <div class="fld"><label>Z<sub>x</sub> (in³)</label><input type="number" id="sZx" value="38.6"></div>
@@ -449,7 +825,7 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
         </div>
       </div>
       <!-- Concrete -->
-      <div id="adv-conc" style="display: none;">
+      <div id="adv-conc" style="display:none;">
         <div class="fld"><label>φ<sub>b</sub> (ACI 21.2.1)</label><input type="number" id="cphi" value="0.90" step="0.01"></div>
       </div>
     </div>
@@ -462,10 +838,10 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
 <div class="right">
 
   <div class="rtabs">
-    <div class="rtab active" onclick="showTab(&#39;diagrams&#39;,this)">Diagrams</div>
-    <div class="rtab" onclick="showTab(&#39;results&#39;,this)">Results</div>
-    <div class="rtab" onclick="showTab(&#39;steps&#39;,this)">Step-by-Step</div>
-    <div class="rtab" onclick="showTab(&#39;summary&#39;,this)">Summary &amp; Suggestions</div>
+    <div class="rtab active" onclick="showTab('diagrams',this)">Diagrams</div>
+    <div class="rtab" onclick="showTab('results',this)">Results</div>
+    <div class="rtab" onclick="showTab('steps',this)">Step-by-Step</div>
+    <div class="rtab" onclick="showTab('summary',this)">Summary &amp; Suggestions</div>
   </div>
 
   <!-- DIAGRAMS TAB -->
@@ -473,164 +849,60 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
     <div class="diag-area">
       <div class="diag-card">
         <div class="diag-title">Beam diagram — factored loads</div>
-        <svg id="beamsvg" height="100" viewBox="0 0 560 100"><defs>
-    <marker id="ma" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="#185FA5" stroke-width="1.5"></path></marker>
-    <marker id="mr" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="#7a4e0f" stroke-width="1.5"></path></marker>
-  </defs><line x1="80" y1="37" x2="80" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="108" y1="37" x2="108" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="136" y1="37" x2="136" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="164" y1="37" x2="164" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="192" y1="37" x2="192" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="220" y1="37" x2="220" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="248" y1="37" x2="248" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="276" y1="37" x2="276" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="304" y1="37" x2="304" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="332" y1="37" x2="332" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="360" y1="37" x2="360" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="388" y1="37" x2="388" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="416" y1="37" x2="416" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="444" y1="37" x2="444" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="472" y1="37" x2="472" y2="57" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"></line><line x1="75" y1="35" x2="485" y2="35" stroke="#185FA5" stroke-width="1.3"></line><text x="280" y="31" text-anchor="middle" font-size="9" fill="#185FA5" font-family="JetBrains Mono,monospace">wᵤ = 0.280 klf</text><line x1="280" y1="23" x2="280" y2="57" stroke="#7a4e0f" stroke-width="2" marker-end="url(#mr)"></line><text x="285" y="37" font-size="8" fill="#7a4e0f" font-family="JetBrains Mono,monospace">16.0k</text><line x1="416.5" y1="23" x2="416.5" y2="57" stroke="#7a4e0f" stroke-width="2" marker-end="url(#mr)"></line><text x="421.5" y="37" font-size="8" fill="#7a4e0f" font-family="JetBrains Mono,monospace">16.0k</text><rect x="70" y="59" width="420" height="12" rx="2" fill="#b8b4a8"></rect><rect x="56" y="47" width="14" height="36" rx="2" fill="#3d3d3d"></rect><line x1="56" y1="53" x2="48" y2="59" stroke="#3d3d3d" stroke-width="1.2"></line><line x1="56" y1="67" x2="48" y2="73" stroke="#3d3d3d" stroke-width="1.2"></line><line x1="56" y1="81" x2="48" y2="87" stroke="#3d3d3d" stroke-width="1.2"></line><line x1="70" y1="105" x2="490" y2="105" stroke="#9a9894" stroke-width="0.8"></line><text x="280" y="103" text-anchor="middle" font-size="8" fill="#9a9894" font-family="JetBrains Mono,monospace">L = 20 ft</text></svg>
+        <svg id="beamsvg" height="115" viewBox="0 0 560 115"></svg>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="diag-card">
           <div class="diag-title">Shear diagram — V(x)</div>
-          <canvas id="sfd" height="110" width="300"></canvas>
+          <canvas id="sfd" height="110"></canvas>
         </div>
         <div class="diag-card">
           <div class="diag-title">Moment diagram — M(x)</div>
-          <canvas id="bmd" height="110" width="300"></canvas>
+          <canvas id="bmd" height="110"></canvas>
         </div>
       </div>
       <div class="diag-card" id="defl-card">
         <div class="diag-title">Deflection curve — Δ(x)</div>
-        <canvas id="deflc" height="90" width="300"></canvas>
+        <canvas id="deflc" height="90"></canvas>
       </div>
     </div>
     <div class="results-strip" id="results-strip">
-      <div class="res-card"><div class="res-lbl">φM<sub>n</sub></div><div class="res-val neutral" id="r-phiMn">22.11 k·ft</div></div>
-      <div class="res-card"><div class="res-lbl">M<sub>u</sub></div><div class="res-val neutral" id="r-Mu">480.00 k·ft</div></div>
-      <div class="res-card"><div class="res-lbl">Bending</div><div class="res-val fail" id="r-bend">✗ Fail</div></div>
-      <div class="res-card"><div class="res-lbl">Shear</div><div class="res-val fail" id="r-shear">✗ Fail</div></div>
-      <div class="res-card"><div class="res-lbl">Deflection</div><div class="res-val fail" id="r-defl">✗ Fail</div></div>
-      <div class="res-card"><div class="res-lbl">Bearing</div><div class="res-val fail" id="r-bear">✗ Fail</div></div>
+      <div class="res-card"><div class="res-lbl">φM<sub>n</sub></div><div class="res-val neutral" id="r-phiMn">—</div></div>
+      <div class="res-card"><div class="res-lbl">M<sub>u</sub></div><div class="res-val neutral" id="r-Mu">—</div></div>
+      <div class="res-card"><div class="res-lbl">Bending</div><div class="res-val" id="r-bend">—</div></div>
+      <div class="res-card"><div class="res-lbl">Shear</div><div class="res-val" id="r-shear">—</div></div>
+      <div class="res-card"><div class="res-lbl">Deflection</div><div class="res-val" id="r-defl">—</div></div>
+      <div class="res-card"><div class="res-lbl">Bearing</div><div class="res-val" id="r-bear">—</div></div>
     </div>
   </div>
 
   <!-- RESULTS TAB -->
   <div class="rpanel" id="tab-results">
     <div class="diag-area" id="results-area">
-    <div class="diag-card" style="margin-bottom:10px;"><div class="diag-title">LRFD load combinations (ASCE 7-16 §2.3.1)</div>
-    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--rule);font-size:10px;">
-      <span style="color:var(--ink2);">1.4D</span>
-      <span style="font-weight:500;color:var(--blue);">0.2800 klf ←</span>
+      <div class="empty-state">
+        <div class="empty-icon">▶</div>
+        <div class="empty-txt">Press RUN DESIGN to compute<br>LRFD checks and see results</div>
+      </div>
     </div>
-    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--rule);font-size:10px;">
-      <span style="color:var(--ink2);">1.2D + 1.6L + 0.5(Lr or S)</span>
-      <span style="font-weight:500;color:var(--ink);">0.2400 klf</span>
-    </div>
-    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--rule);font-size:10px;">
-      <span style="color:var(--ink2);">1.2D + 1.6(Lr or S) + L</span>
-      <span style="font-weight:500;color:var(--ink);">0.2400 klf</span>
-    </div>
-    <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--rule);font-size:10px;">
-      <span style="color:var(--ink2);">0.9D</span>
-      <span style="font-weight:500;color:var(--ink);">0.1800 klf</span>
-    </div>
-      <div style="margin-top:8px;font-size:11px;font-weight:500;color:var(--blue);">Governing: 1.4D → wᵤ = 0.2800 klf</div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <div class="diag-card"><div class="diag-title">Demand</div>
-        <div style="font-size:18px;font-weight:500;color:var(--blue);margin-bottom:4px;">Mᵤ = 480.00 k·ft</div>
-        <div style="font-size:14px;color:var(--ink2);">Vᵤ = 37.60 kips</div></div>
-      <div class="diag-card"><div class="diag-title">Capacity</div>
-        <div style="font-size:18px;font-weight:500;color:var(--red);margin-bottom:4px;">φMₙ = 22.11 k·ft</div>
-        <div style="font-size:14px;color:var(--ink2);">φVₙ = 12.02 kips</div></div>
-    </div></div>
   </div>
 
   <!-- STEPS TAB -->
   <div class="rpanel" id="tab-steps">
     <div class="steps-area" id="steps-area">
-    <div class="verdict-box unsafe">✗ Not all checks pass</div>
-    <div class="step-item info"><div class="step-title">Step 1 — LRFD load combination (ASCE 7-16)</div><pre class="step-math">Governing: 1.4D
-wᵤ = 0.2800 k/ft
-Point loads: 16.00k @ 10ft, 16.00k @ 16.5ft</pre><div class="step-result"><span class="neutral">wᵤ = 0.2800 klf</span></div></div><div class="step-item info"><div class="step-title">Step 2 — Demands: Mᵤ and Vᵤ</div><pre class="step-math">Mᵤ = 480.000 k·ft = 5760000 lb·in
-Vᵤ = 37.600 kips</pre></div><div class="step-item info"><div class="step-title">Step 3 — NDS LRFD adjusted values (T2.3.5, T2.3.6)</div><pre class="step-math">F′ᵦₙ = Fᵦ×KF×φᵦ×λ×CF = 1200×2.54×0.85×1×1.00 = 2590.8 psi
-F′ᵥₙ = 180×2.88×0.75×1 = 388.8 psi
-F′c⊥ₙ = 625×1.67×0.9 = 939.4 psi</pre></div><div class="step-item fail"><div class="step-title">Step 4 — Bending: Mᵤ ≤ φMₙ</div><pre class="step-math">φMₙ = F′ᵦₙ×Sₓₓ = 2590.8×102.411 = 265326 lb·in = 22.111 k·ft
-Mᵤ = 5760000 lb·in</pre><div class="step-result"><span class="pfail">FAIL — select larger section</span></div></div><div class="step-item fail"><div class="step-title">Step 5 — Shear: Vᵤ ≤ φVₙ</div><pre class="step-math">φVₙ = F′ᵥₙ×(2/3)×A = 388.8×(2/3)×46.375 = 12020 lb
-Vᵤ = 37600 lb</pre><div class="step-result"><span class="pfail">FAIL in shear</span></div></div><div class="step-item fail"><div class="step-title">Step 6 — Deflection (Floor (L/360, L/240))</div><pre class="step-math">Δ = 7.9648 in
-Limit L/240 = 240/240 = 1.000 in</pre><div class="step-result"><span class="pfail">FAIL — increase depth</span></div></div><div class="step-item fail"><div class="step-title">Step 7 — Bearing: Vᵤ ≤ φRₙ (NDS 3.10)</div><pre class="step-math">fc⊥ = Vᵤ/(b×lᵦ) = 37600/(3.5×3.5) = 3069.4 psi
-F′c⊥ₙ = 939.4 psi</pre><div class="step-result"><span class="pfail">FAIL — increase lᵦ</span></div></div><div class="step-item info"><div class="step-title">Step 8 — Bending stress: σ = Mᵤc/I</div><pre class="step-math">c = d/2 = 6.625 in
-σ = 5760000×6.625/678.5 = 56241.7 psi
-φF′ᵦₙ = 2590.8 psi</pre><div class="step-result"><span class="pfail">σ &gt; φF′ᵦₙ</span></div></div></div>
+      <div class="empty-state">
+        <div class="empty-icon">▶</div>
+        <div class="empty-txt">Press RUN DESIGN to see<br>full step-by-step LRFD calculations</div>
+      </div>
+    </div>
   </div>
 
   <!-- SUMMARY & SUGGESTIONS TAB -->
   <div class="rpanel" id="tab-summary">
     <div class="sum-area" id="summary-area">
-    <div class="verdict-box unsafe" style="margin-bottom:10px;">✗ Design incomplete — review failures below</div>
-    <div class="sum-card">
-      <div class="sum-card-title">A. Final summary</div>
-      
-    <div class="sum-row">
-      <span class="sum-label">Bending</span>
-      <span style="display:flex;gap:8px;align-items:center;">
-        <span style="font-size:10px;color:var(--ink3);">Mᵤ = 480.00 k·ft</span>
-        <span style="font-size:10px;color:var(--ink3);">φMₙ = 22.11 k·ft</span>
-        <span class="sum-fail">✗ FAIL</span>
-      </span>
-    </div>
-    <div class="sum-row">
-      <span class="sum-label">Shear</span>
-      <span style="display:flex;gap:8px;align-items:center;">
-        <span style="font-size:10px;color:var(--ink3);">Vᵤ = 37.60 kips</span>
-        <span style="font-size:10px;color:var(--ink3);">φVₙ = 12.02 kips</span>
-        <span class="sum-fail">✗ FAIL</span>
-      </span>
-    </div>
-    <div class="sum-row">
-      <span class="sum-label">Deflection</span>
-      <span style="display:flex;gap:8px;align-items:center;">
-        <span style="font-size:10px;color:var(--ink3);">Δ = 0.0494"</span>
-        <span style="font-size:10px;color:var(--ink3);">Δ_allow = 1.000"</span>
-        <span class="sum-fail">✗ FAIL</span>
-      </span>
-    </div>
-    <div class="sum-row">
-      <span class="sum-label">Bearing/Min.Steel</span>
-      <span style="display:flex;gap:8px;align-items:center;">
-        
-        
-        <span class="sum-fail">✗ FAIL</span>
-      </span>
-    </div>
-      <div class="sum-row" style="margin-top:4px;"><span class="sum-label">Governing limit state</span><span class="sum-neutral">Bending</span></div>
-      <div class="sum-row"><span class="sum-label">Governing load combo</span><span class="sum-neutral">1.4D</span></div>
-    </div>
-    <div class="sum-card"><div class="sum-card-title">B &amp; C. Suggestions &amp; reasoning</div><div class="sugg-item">
-        <div class="sugg-title">Increase beam depth (larger d → larger S)</div>
-        <div class="sugg-why">Section modulus S = bh²/6 grows with the square of depth — deeper beam dramatically raises φMₙ.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Use a higher-grade material (higher Fᵦ or Fᵧ)</div>
-        <div class="sugg-why">Raising the allowable stress directly scales φMₙ without changing geometry.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Reduce span length</div>
-        <div class="sugg-why">Mᵤ scales with L² — a 10% span reduction cuts moment demand by ~19%.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Choose a higher-grade species with larger F′ᵥ</div>
-        <div class="sugg-why">Shear capacity φVₙ = F′ᵥₙ·(2/3)A — higher Fᵥ directly raises the limit.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Increase moment of inertia I (deeper section)</div>
-        <div class="sugg-why">Δ ∝ 1/EI — doubling depth increases I by 8× and reduces deflection by the same factor.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Reduce span or add an intermediate support</div>
-        <div class="sugg-why">Deflection scales with L⁴ — halving the span reduces deflection 16-fold.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Reduce live load magnitude</div>
-        <div class="sugg-why">Deflection is proportional to load — reducing L by 20% cuts Δ by 20%.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Increase bearing length lᵦ</div>
-        <div class="sugg-why">Bearing stress fc⊥ = R/(b·lᵦ) — longer plate distributes the reaction over more area.</div>
-        
-      </div><div class="sugg-item">
-        <div class="sugg-title">Select species with higher F′c⊥</div>
-        <div class="sugg-why">Higher allowable perpendicular-to-grain stress means the existing plate length may suffice.</div>
-        
-      </div></div>
+      <div class="empty-state">
+        <div class="empty-icon">▶</div>
+        <div class="empty-txt">Press RUN DESIGN to see<br>engineering summary &amp; suggestions</div>
+      </div>
     </div>
   </div>
 
@@ -727,7 +999,40 @@ function setUnit(u){
   el('si-btn').classList.toggle('active',u==='si');
   const si=u==='si';
   el('span-lbl').textContent=si?'Span (m)':'Span (ft)';
+  el('sup-a-lbl').textContent=si?'Left support (m)':'Left support (ft)';
+  el('sup-b-lbl').textContent=si?'Right support (m)':'Right support (ft)';
   updateCombo();
+}
+
+// ── Feature: Dark Mode ──
+function setAppearance(mode){
+  document.body.classList.toggle('dark', mode==='dark');
+  el('light-btn').classList.toggle('active', mode==='light');
+  el('dark-btn').classList.toggle('active', mode==='dark');
+}
+
+// ── Feature: Custom Support Ends ──
+function onSupEndModeChange(){
+  const custom = el('sup-end-mode').value === 'custom';
+  el('csup-wrap').className = 'csup-wrap' + (custom ? ' visible' : '');
+  drawBeamDiagram();
+}
+
+// Returns effective support string for calculations
+// If custom mode is active, maps left+right end combo to nearest physics equiv
+function getEffectiveSup(){
+  if(el('sup-end-mode').value !== 'custom') return SUP;
+  const L=el('sup-left').value;
+  const R=el('sup-right').value;
+  // Mapping combos to equivalent structural behaviour:
+  // pin+roller / roller+pin → simply supported
+  // fixed+roller / fixed+pin → propped cantilever
+  // fixed+fixed → fixed-fixed
+  // pin+pin → simply supported (both ends pinned, no sway)
+  // roller+roller → simply supported (conservative)
+  if(L==='fixed' && R==='fixed') return 'fixed';
+  if((L==='fixed' && R!=='fixed') || (R==='fixed' && L!=='fixed')) return 'propped';
+  return 'ss'; // pin/roller combos
 }
 
 function setMat(m){
@@ -744,6 +1049,8 @@ function setMat(m){
 function setSup(s){
   SUP=s;
   document.querySelectorAll('.sup-btn').forEach(b=>b.classList.toggle('active',b.dataset.sup===s));
+  // Hide right support location for cantilever (free end has no right support)
+  el('sup-b-wrap').style.display=(s==='cant')?'none':'';
   drawBeamDiagram();
 }
 
@@ -751,12 +1058,14 @@ function syncSpan(val){
   el('span').value=val;
   el('span-display').textContent=val+(UNIT==='si'?' m':' ft');
   el('sup-b').value=val;
+  updateAdvSliderMaxes();
   drawBeamDiagram(); updateCombo();
 }
 function syncSlider(val){
   el('span-slider').value=val;
   el('span-display').textContent=val+(UNIT==='si'?' m':' ft');
   el('sup-b').value=val;
+  updateAdvSliderMaxes();
   drawBeamDiagram(); updateCombo();
 }
 function syncRightSup(){ drawBeamDiagram(); }
@@ -793,6 +1102,7 @@ function onSteelSec(){
 // ═══ LOADS ═══
 let loadId=0;
 function addLoad(type){
+  closeLoadMenu();
   const id=++loadId;
   const defaults={udl:{D:0.2,L:0.3},pt:{D:0,L:10,x:10},mom:{M:20,x:5}};
   loads.push({id,type,...defaults[type]});
@@ -806,25 +1116,444 @@ function renderLoads(){
   const list=el('load-list');
   const si=UNIT==='si';
   const fU=si?'kN/m':'klf', fP=si?'kN':'kips', fL=si?'m':'ft';
+  const span=v('span')||20;
   list.innerHTML=loads.map(l=>{
-    const badge=`<span class="load-badge ${l.type}">${l.type.toUpperCase()}</span>`;
+    const isAdv=l.type.startsWith('adv_');
+    const advType=isAdv?l.type.slice(4):'';
+    const typeLabel=isAdv?advType.replace(/_/g,' ').toUpperCase():l.type.toUpperCase();
+    const badgeClass=isAdv?'adv':l.type;
+    const badge=`<span class="load-badge ${badgeClass}">${typeLabel}</span>`;
     let inputs='';
     if(l.type==='udl'){
-      inputs=`<input class="load-input" type="number" value="${l.D}" step="0.05" placeholder="D (${fU})" oninput="updLoad(${l.id},'D',this.value)" title="Dead load">
-              <input class="load-input" type="number" value="${l.L}" step="0.05" placeholder="L (${fU})" oninput="updLoad(${l.id},'L',this.value)" title="Live load">`;
+      inputs=`<div class="load-field"><span class="load-field-lbl">Dead (${fU})</span><input class="load-input" type="number" value="${l.D}" step="0.05" oninput="updLoad(${l.id},'D',this.value)"></div>
+              <div class="load-field"><span class="load-field-lbl">Live (${fU})</span><input class="load-input" type="number" value="${l.L}" step="0.05" oninput="updLoad(${l.id},'L',this.value)"></div>`;
     } else if(l.type==='pt'){
-      inputs=`<input class="load-input" type="number" value="${l.L}" step="0.5" placeholder="P (${fP})" oninput="updLoad(${l.id},'L',this.value)" title="Live point load">
-              <input class="load-input" type="number" value="${l.x}" step="0.5" placeholder="x (${fL})" oninput="updLoad(${l.id},'x',this.value)" title="Distance from left">`;
+      const xv=l.x||0;
+      inputs=`<div class="load-field"><span class="load-field-lbl">Magnitude (${fP})</span><input class="load-input" type="number" value="${l.L}" step="0.5" oninput="updLoad(${l.id},'L',this.value)"></div>
+              <div class="load-field"><span class="load-field-lbl">Location (${fL})</span><input class="load-input" type="number" id="ptx-${l.id}" value="${xv}" step="0.5" oninput="updLoadX(${l.id},this.value)"></div>`;
+    } else if(isAdv){
+      inputs=renderAdvLoadInputs(l,fL,fP,fU,span);
     } else {
-      inputs=`<input class="load-input" type="number" value="${l.M}" step="1" placeholder="M (kip·ft)" oninput="updLoad(${l.id},'M',this.value)" title="Moment magnitude">
-              <input class="load-input" type="number" value="${l.x}" step="0.5" placeholder="x (${fL})" oninput="updLoad(${l.id},'x',this.value)" title="Location">`;
+      inputs=`<div class="load-field"><span class="load-field-lbl">Moment (k·ft)</span><input class="load-input" type="number" value="${l.M}" step="1" oninput="updLoad(${l.id},'M',this.value)"></div>
+              <div class="load-field"><span class="load-field-lbl">Location (${fL})</span><input class="load-input" type="number" value="${l.x}" step="0.5" oninput="updLoad(${l.id},'x',this.value)"></div>`;
     }
-    return `<div class="load-card">${badge}<div class="load-inputs">${inputs}</div><button class="load-del" onclick="delLoad(${l.id})" title="Delete">×</button></div>`;
+    let sliderRow='';
+    if(l.type==='pt'){
+      const xv=l.x||0;
+      const fL2=UNIT==='si'?'m':'ft';
+      sliderRow=`<div style="padding:0 9px 6px;">
+        <div style="font-size:8px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px;">Location (${fL2})</div>
+        <div class="pt-slider-row">
+          <input type="range" id="ptxs-${l.id}" min="0" max="${span}" value="${xv}" step="0.5" oninput="updLoadXSlider(${l.id},this.value)" style="flex:1;">
+          <span class="pt-slider-val" id="ptxv-${l.id}">${xv} ${fL2}</span>
+        </div>
+      </div>`;
+    } else if(isAdv){
+      sliderRow=renderAdvLoadSliders(l,fL,span);
+    }
+    return `<div class="load-card">${badge}<div class="load-inputs">${inputs}</div><button class="load-del" onclick="delLoad(${l.id})" title="Delete">×</button></div>${sliderRow}`;
   }).join('');
 }
+
+function renderAdvLoadInputs(l,fL,fP,fU,span){
+  const t=l.type.slice(4);
+  const id=l.id;
+  const lf=(lbl,inp)=>`<div class="load-field"><span class="load-field-lbl">${lbl}</span>${inp}</div>`;
+  const li=(key,val,step,extra)=>`<input class="load-input" type="number" value="${val}" step="${step}" oninput="updLoad(${id},'${key}',this.value)" ${extra||''}>`;
+  const lx=(key,val,step,iid)=>`<input class="load-input" type="number" id="${iid||('alx-'+id)}" value="${val}" step="${step}" oninput="updAdvLoadX(${id},'${key}',this.value)">`;
+  if(t==='pt_single'){
+    return lf(`Magnitude (${fP})`,li('L',l.L||10,0.5))+lf(`Location (${fL})`,lx('x',l.x||0,0.5));
+  } else if(t==='pt_double'){
+    return lf(`Load 1 (${fP})`,li('L',l.L||10,0.5))+lf(`Location 1 (${fL})`,lx('x',l.x||0,0.5));
+  } else if(t==='udl_full'){
+    return lf(`Dead (${fU})`,li('D',l.D||0,0.05))+lf(`Live (${fU})`,li('L',l.L||0.3,0.05));
+  } else if(t==='udl_partial'){
+    return lf(`Intensity (${fU})`,li('L',l.L||0.3,0.05))+lf(`Start (${fL})`,lx('a',l.a||0,0.5));
+  } else if(t==='tri_inc'||t==='tri_dec'){
+    return lf(`Peak Live (${fU})`,li('L',l.L||0.4,0.05))+lf(`Peak Dead (${fU})`,li('D',l.D||0,0.05));
+  } else if(t==='trap'){
+    return lf(`Left Intensity (${fU})`,li('w1',l.w1||0.2,0.05))+lf(`Right Intensity (${fU})`,li('w2',l.w2||0.4,0.05));
+  } else if(t==='udl_overhang'){
+    return lf(`Intensity (${fU})`,li('L',l.L||0.3,0.05))+lf(`Overhang Length (${fL})`,lx('a',l.a||4,0.5));
+  } else if(t==='pt_overhang'){
+    return lf(`Magnitude (${fP})`,li('L',l.L||10,0.5))+lf(`Overhang Length (${fL})`,lx('a',l.a||4,0.5));
+  } else if(t==='moment_loc'){
+    return lf('Moment (k·ft)',li('M',l.M||30,1))+lf(`Location (${fL})`,lx('x',l.x||10,0.5));
+  }
+  return '';
+}
+
+function renderAdvLoadSliders(l,fL,span){
+  const t=l.type.slice(4);
+  const id=l.id;
+  const hasX=['pt_single','pt_double','udl_partial','udl_overhang','pt_overhang','moment_loc'].includes(t);
+  if(!hasX) return '';
+  const key=(t==='udl_partial'||t==='udl_overhang'||t==='pt_overhang')?'a':'x';
+  const lbl=(t==='udl_partial')?`Start Location (${fL})`:(t==='udl_overhang'||t==='pt_overhang')?`Overhang Length (${fL})`:`Location (${fL})`;
+  const val=l[key]||0;
+  return `<div style="padding:0 9px 6px;">
+    <div style="font-size:8px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px;">${lbl}</div>
+    <div class="pt-slider-row">
+      <input type="range" id="alxs-${id}" min="0" max="${span}" value="${val}" step="0.5" oninput="updAdvLoadXSlider(${id},'${key}',this.value)" style="flex:1;">
+      <span class="pt-slider-val" id="alxv-${id}">${val} ${fL}</span>
+    </div>
+  </div>`;
+}
+
+function updAdvLoadX(id,key,val){
+  const l=loads.find(x=>x.id===id); if(!l) return;
+  l[key]=parseFloat(val)||0;
+  const fL=UNIT==='si'?'m':'ft';
+  const sv=el('alxs-'+id), vv=el('alxv-'+id);
+  if(sv){sv.value=l[key]; sv.max=v('span')||20;}
+  if(vv) vv.textContent=l[key]+' '+fL;
+  updateCombo(); drawBeamDiagram();
+}
+function updAdvLoadXSlider(id,key,val){
+  const l=loads.find(x=>x.id===id); if(!l) return;
+  l[key]=parseFloat(val)||0;
+  const fL=UNIT==='si'?'m':'ft';
+  const xi=el('alx-'+id), vv=el('alxv-'+id);
+  if(xi) xi.value=l[key];
+  if(vv) vv.textContent=l[key]+' '+fL;
+  updateCombo(); drawBeamDiagram();
+}
+function updLoadX(id,val){
+  const l=loads.find(x=>x.id===id); if(!l) return;
+  l.x=parseFloat(val)||0;
+  const fL=UNIT==='si'?'m':'ft';
+  const sv=el('ptxs-'+id), vv=el('ptxv-'+id);
+  if(sv){sv.value=l.x; sv.max=v('span')||20;}
+  if(vv) vv.textContent=l.x+' '+fL;
+  updateCombo(); drawBeamDiagram();
+}
+function updLoadXSlider(id,val){
+  const l=loads.find(x=>x.id===id); if(!l) return;
+  l.x=parseFloat(val)||0;
+  const fL=UNIT==='si'?'m':'ft';
+  const xi=el('ptx-'+id), vv=el('ptxv-'+id);
+  if(xi) xi.value=l.x;
+  if(vv) vv.textContent=l.x+' '+fL;
+  updateCombo(); drawBeamDiagram();
+}
+
+// ── SVG drag for point loads ──
+let _dragId=null, _dragSvgX1=0, _dragSvgX2=0, _dragSpan=0;
+function initPtDrag(){
+  const svg=el('beamsvg');
+  if(!svg) return;
+  svg.addEventListener('mousedown',e=>{
+    const t=e.target.closest('[data-drag-id]');
+    if(!t) return;
+    _dragId=parseInt(t.dataset.dragId);
+    _dragSvgX1=70; _dragSvgX2=490; _dragSpan=v('span')||20;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove',e=>{
+    if(_dragId===null) return;
+    const svg=el('beamsvg');
+    const rect=svg.getBoundingClientRect();
+    const svgW=rect.width||560;
+    const scale=560/svgW;
+    const svgX=(e.clientX-rect.left)*scale;
+    let pos=(_dragSvgX1>0?(svgX-_dragSvgX1)/(_dragSvgX2-_dragSvgX1)*_dragSpan:0);
+    pos=Math.max(0,Math.min(_dragSpan,Math.round(pos*2)/2));
+    updLoadX(_dragId,pos);
+  });
+  window.addEventListener('mouseup',()=>{_dragId=null;});
+}
+
+// ── Advanced load type controls ──
+function onAdvLoadTypeChange(){
+  const t=el('adv-load-type').value;
+  document.querySelectorAll('.adv-fld-group').forEach(g=>g.classList.remove('visible'));
+  if(t!=='none') el('adv-'+t)?.classList.add('visible');
+  const btn=el('adv-add-beam-btn');
+  if(btn) btn.style.display=(t!=='none')?'':'none';
+  updateAdvSliderMaxes();
+  drawBeamDiagram();
+}
+
+function addAdvLoadToBeam(){
+  const t=el('adv-load-type').value;
+  if(t==='none') return;
+  const id=++loadId;
+  const gf=id2=>parseFloat(el(id2)?.value)||0;
+  const span=v('span')||20;
+  let load={id,type:'adv_'+t};
+  if(t==='pt_single'||t==='pt_double'){
+    if(t==='pt_single'){
+      load.D=gf('adv-pt1-D'); load.L=gf('adv-pt1-L'); load.x=gf('adv-pt1-x');
+    } else {
+      load.L=gf('adv-pt2a-L'); load.x=gf('adv-pt2a-x');
+      load.L2=gf('adv-pt2b-L'); load.x2=gf('adv-pt2b-x');
+    }
+  } else if(t==='udl_full'){
+    load.D=gf('adv-uf-D'); load.L=gf('adv-uf-L');
+  } else if(t==='udl_partial'){
+    load.L=gf('adv-up-L'); load.D=gf('adv-up-D');
+    load.a=gf('adv-up-a'); load.b=gf('adv-up-b');
+  } else if(t==='tri_inc'){
+    load.L=gf('adv-ti-L'); load.D=gf('adv-ti-D');
+  } else if(t==='tri_dec'){
+    load.L=gf('adv-td-L'); load.D=gf('adv-td-D');
+  } else if(t==='trap'){
+    load.w1=gf('adv-tr-w1'); load.w2=gf('adv-tr-w2');
+  } else if(t==='udl_overhang'){
+    load.L=gf('adv-uo-L'); load.a=gf('adv-uo-a');
+  } else if(t==='pt_overhang'){
+    load.L=gf('adv-po-L'); load.a=gf('adv-po-a');
+  } else if(t==='moment_loc'){
+    load.M=gf('adv-ml-M'); load.x=gf('adv-ml-x');
+  }
+  loads.push(load);
+  renderLoads(); updateCombo(); drawBeamDiagram();
+  el('adv-load-type').value='none';
+  onAdvLoadTypeChange();
+}
+function updateAdvSliderMaxes(){
+  const span=v('span')||20;
+  ['adv-pt1-xslider','adv-pt2a-xslider','adv-pt2b-xslider','adv-ml-xslider'].forEach(id=>{
+    const e=el(id); if(e) e.max=span;
+  });
+}
+function syncAdvPtSlider(key){
+  const xEl=el('adv-'+key.replace('ml','ml')+'-x')||el('adv-ml-x');
+  const sEl=el('adv-'+key+'-xslider')||el('adv-ml-xslider');
+  const vEl=el('adv-'+key+'-xval')||el('adv-ml-xval');
+  const xin=el('adv-pt'+key+'-x')||xEl;
+  const val=parseFloat((xin||xEl)?.value)||0;
+  if(sEl) sEl.value=val;
+  if(vEl) vEl.textContent=val+' ft';
+  drawBeamDiagram();
+}
+function syncAdvPtInput(key,val){
+  const parsed=parseFloat(val)||0;
+  const xin=el('adv-pt'+key+'-x')||el('adv-ml-x');
+  const vEl=el('adv-pt'+key+'-xval')||el('adv-ml-xval');
+  if(xin) xin.value=parsed;
+  if(vEl) vEl.textContent=parsed+' ft';
+  drawBeamDiagram();
+}
+
+// ── Get advanced load MV contribution ──
+// Returns {Mu_add, Vu_add, RA_add, RB_add, wu_equiv, pts_add}
+function getAdvLoadMV(span, effSup){
+  const t=el('adv-load-type').value;
+  if(t==='none') return{Mu_add:0,Vu_add:0,RA_add:0,RB_add:0,wu_equiv:0,pts_add:[]};
+  const L=span;
+  let RA=0,RB=0,Mu=0,Vu=0,wu_eq=0,pts_add=[];
+  const gf=id=>parseFloat(el(id)?.value)||0;
+
+  if(t==='pt_single'){
+    const Pu=1.2*gf('adv-pt1-D')+1.6*gf('adv-pt1-L');
+    const a=Math.min(gf('adv-pt1-x'),L), b=L-a;
+    RA=Pu*b/L; RB=Pu*a/L;
+    Mu=Pu*a*b/L; Vu=Math.max(RA,RB);
+    pts_add=[{Pu,x:a,xIn:a*12}];
+  } else if(t==='pt_double'){
+    const Pu1=1.6*gf('adv-pt2a-L'), a1=Math.min(gf('adv-pt2a-x'),L);
+    const Pu2=1.6*gf('adv-pt2b-L'), a2=Math.min(gf('adv-pt2b-x'),L);
+    RA=Pu1*(L-a1)/L+Pu2*(L-a2)/L;
+    RB=Pu1*a1/L+Pu2*a2/L;
+    const M1=RA*a1-0, M2=RA*a2-Pu1*(a2>a1?a2-a1:0);
+    Mu=Math.max(Math.abs(M1),Math.abs(M2)); Vu=Math.max(RA,RB);
+    pts_add=[{Pu:Pu1,x:a1,xIn:a1*12},{Pu:Pu2,x:a2,xIn:a2*12}];
+  } else if(t==='udl_full'){
+    const wu=1.2*gf('adv-uf-D')+1.6*gf('adv-uf-L');
+    RA=wu*L/2; RB=wu*L/2; Mu=wu*L*L/8; Vu=RA; wu_eq=wu;
+  } else if(t==='udl_partial'){
+    const wu=1.2*gf('adv-up-D')+1.6*gf('adv-up-L');
+    const a=gf('adv-up-a'), b=gf('adv-up-b');
+    const c=Math.min(a,b), d2=Math.max(a,b);
+    const wL=wu*(d2-c);
+    const xc=(c+d2)/2;
+    RB=wL*xc/L; RA=wL-RB;
+    Mu=RA*(d2-c)/2+RA*c-wu*(d2-c)*(d2-c)/8; Mu=Math.abs(Mu);
+    const xv=RA/wu; Mu=(xv>=c&&xv<=d2)?RA*xv-wu*(xv-c)*(xv-c)/2:Math.max(RA*c,RA*d2-wu*(d2-c)*(d2-c)/2);
+    Vu=Math.max(RA,RB); wu_eq=wu;
+  } else if(t==='tri_inc'){
+    const wu0=1.2*gf('adv-ti-D')+1.6*gf('adv-ti-L');
+    RA=wu0*L/6; RB=wu0*L/3;
+    Mu=wu0*L*L/9/Math.sqrt(3); Vu=RB; wu_eq=wu0/2;
+  } else if(t==='tri_dec'){
+    const wu0=1.2*gf('adv-td-D')+1.6*gf('adv-td-L');
+    RA=wu0*L/3; RB=wu0*L/6;
+    Mu=wu0*L*L/9/Math.sqrt(3); Vu=RA; wu_eq=wu0/2;
+  } else if(t==='trap'){
+    const w1=1.6*gf('adv-tr-w1'), w2=1.6*gf('adv-tr-w2');
+    RA=L*(2*w1+w2)/6; RB=L*(w1+2*w2)/6;
+    Mu=(w1+w2)*L*L/8; Vu=Math.max(RA,RB); wu_eq=(w1+w2)/2;
+  } else if(t==='udl_overhang'){
+    const wu=1.6*gf('adv-uo-L'), a=gf('adv-uo-a');
+    RB=wu*a*(L+a/2)/L; RA=-(wu*a*a/(2*L));
+    Mu=wu*a*a/2; Vu=Math.abs(RB); wu_eq=wu*0.3;
+  } else if(t==='pt_overhang'){
+    const Pu=1.6*gf('adv-po-L'), a=gf('adv-po-a');
+    RB=Pu*(L+a)/L; RA=-Pu*a/L;
+    Mu=Pu*a; Vu=RB;
+    pts_add=[{Pu,x:L+a,xIn:(L+a)*12}];
+  } else if(t==='moment_loc'){
+    const M0=gf('adv-ml-M'), a=Math.min(gf('adv-ml-x'),L);
+    RA=M0/L; RB=-M0/L;
+    Mu=M0; Vu=Math.abs(RA);
+  }
+  return{Mu_add:Math.abs(Mu),Vu_add:Math.abs(Vu),RA_add:RA,RB_add:RB,wu_equiv:wu_eq,pts_add};
+}
+
+// ── Deflection contribution from advanced load ──
+function getAdvLoadDefl(span, effSup, EI){
+  const t=el('adv-load-type').value;
+  if(t==='none') return 0;
+  const L=span*12; // inches
+  const gf=id=>parseFloat(el(id)?.value)||0;
+  let d=0;
+  if(t==='pt_single'){
+    const Pu=1.2*gf('adv-pt1-D')+1.6*gf('adv-pt1-L');
+    const a=Math.min(gf('adv-pt1-x'),span)*12, b=L-a;
+    d=Pu*a*a*b*b/(3*EI*L);
+  } else if(t==='pt_double'){
+    const Pu1=1.6*gf('adv-pt2a-L'), a1=Math.min(gf('adv-pt2a-x'),span)*12;
+    const Pu2=1.6*gf('adv-pt2b-L'), a2=Math.min(gf('adv-pt2b-x'),span)*12;
+    d+=Pu1*a1*a1*(L-a1)*(L-a1)/(3*EI*L);
+    d+=Pu2*a2*a2*(L-a2)*(L-a2)/(3*EI*L);
+  } else if(t==='udl_full'){
+    const wu=(1.2*gf('adv-uf-D')+1.6*gf('adv-uf-L'))/12;
+    d=5*wu*Math.pow(L,4)/(384*EI);
+  } else if(t==='udl_partial'){
+    const wu=(1.2*gf('adv-up-D')+1.6*gf('adv-up-L'))/12;
+    d=5*wu*Math.pow(L,4)/(384*EI)*0.9;
+  } else if(t==='tri_inc'||t==='tri_dec'){
+    const wu0=(1.2*gf(t==='tri_inc'?'adv-ti-D':'adv-td-D')+1.6*gf(t==='tri_inc'?'adv-ti-L':'adv-td-L'))/12;
+    d=wu0*Math.pow(L,4)*0.01304/EI;
+  } else if(t==='trap'){
+    const w1=1.6*gf('adv-tr-w1')/12, w2=1.6*gf('adv-tr-w2')/12;
+    d=5*(w1+w2)/2*Math.pow(L,4)/(384*EI);
+  } else if(t==='udl_overhang'){
+    const wu=1.6*gf('adv-uo-L')/12, a=gf('adv-uo-a')*12;
+    d=wu*Math.pow(a,2)*Math.pow(L,2)/(24*EI);
+  } else if(t==='pt_overhang'){
+    const Pu=1.6*gf('adv-po-L'), a=gf('adv-po-a')*12;
+    d=Pu*Math.pow(a,2)*Math.pow(L,2)/(3*EI*(span*12));
+  } else if(t==='moment_loc'){
+    const M0=gf('adv-ml-M')*12, a=Math.min(gf('adv-ml-x'),span)*12;
+    d=M0*a*(2*L-a)/(6*EI*L);
+  }
+  return Math.abs(d);
+}
+
+// ── Draw advanced load shape on beam SVG ──
+function drawAdvLoadShape(s, t, span, x1, x2, bY, udlCol, ptCol, dark, lblBg, loadObj){
+  const gf=id=>loadObj ? (loadObj[id]||0) : (parseFloat(el(id)?.value)||0);
+  const gfEl=id=>parseFloat(el(id)?.value)||0;
+  const get=(key,elId)=>loadObj ? (loadObj[key]||0) : gfEl(elId);
+  const toX=pos=>x1+(x2-x1)*(Math.max(0,Math.min(pos,span))/span);
+  const momCol=dark?'#5ab04a':'#2a5a17';
+
+  if(t==='pt_single'){
+    const Pu=1.2*get('D','adv-pt1-D')+1.6*get('L','adv-pt1-L');
+    const a=get('x','adv-pt1-x'), px=toX(a);
+    s+=`<line x1="${px}" y1="${bY-50}" x2="${px}" y2="${bY-8}" stroke="${ptCol}" stroke-width="2.5" marker-end="url(#mr)" data-drag-id="adv1" style="cursor:ew-resize;"/>`;
+    s+=`<polygon points="${px},${bY-50} ${px-5},${bY-42} ${px},${bY-37} ${px+5},${bY-42}" fill="${ptCol}"/>`;
+    const lbl=`Pu=${Pu.toFixed(1)}k@${a}ft`;
+    s+=`<rect x="${px-lbl.length*2.7}" y="${bY-64}" width="${lbl.length*5.4}" height="11" rx="2" fill="${lblBg}" opacity="0.88"/>`;
+    s+=`<text x="${px}" y="${bY-55}" text-anchor="middle" font-size="8" font-weight="500" fill="${ptCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
+  } else if(t==='pt_double'){
+    const pairs=loadObj?[{Pu:1.6*(loadObj.L||0),a:loadObj.x||0},{Pu:1.6*(loadObj.L2||0),a:loadObj.x2||0}]:[{Pu:1.6*gfEl('adv-pt2a-L'),a:gfEl('adv-pt2a-x')},{Pu:1.6*gfEl('adv-pt2b-L'),a:gfEl('adv-pt2b-x')}];
+    pairs.forEach(({Pu,a},i)=>{
+      const px=toX(a), yOff=i*13;
+      s+=`<line x1="${px}" y1="${bY-50+yOff}" x2="${px}" y2="${bY-8}" stroke="${ptCol}" stroke-width="2" marker-end="url(#mr)"/>`;
+      s+=`<polygon points="${px},${bY-50+yOff} ${px-4},${bY-44+yOff} ${px},${bY-39+yOff} ${px+4},${bY-44+yOff}" fill="${ptCol}"/>`;
+      s+=`<text x="${px+6}" y="${bY-42+yOff}" font-size="7.5" fill="${ptCol}" font-family="JetBrains Mono,monospace">${Pu.toFixed(1)}k</text>`;
+    });
+  } else if(t==='udl_full'){
+    const wu=1.2*get('D','adv-uf-D')+1.6*get('L','adv-uf-L');
+    for(let x=x1+12;x<=x2-12;x+=26) s+=`<line x1="${x}" y1="${bY-38}" x2="${x}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1.2" marker-end="url(#ma)"/>`;
+    s+=`<line x1="${x1+6}" y1="${bY-39}" x2="${x2-6}" y2="${bY-39}" stroke="${udlCol}" stroke-width="1.2"/>`;
+    s+=`<text x="${(x1+x2)/2}" y="${bY-42}" text-anchor="middle" font-size="8" fill="${udlCol}" font-family="JetBrains Mono,monospace">wᵤ=${wu.toFixed(2)}klf</text>`;
+  } else if(t==='udl_partial'){
+    const wu=1.2*get('D','adv-up-D')+1.6*get('L','adv-up-L');
+    const a=get('a','adv-up-a'), b=get('b','adv-up-b');
+    const xa=toX(a), xb=toX(b);
+    for(let x=xa;x<=xb;x+=22) s+=`<line x1="${x}" y1="${bY-34}" x2="${x}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1.2" marker-end="url(#ma)"/>`;
+    s+=`<line x1="${xa}" y1="${bY-35}" x2="${xb}" y2="${bY-35}" stroke="${udlCol}" stroke-width="1.2"/>`;
+    s+=`<line x1="${xa}" y1="${bY-35}" x2="${xa}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1" stroke-dasharray="2,2"/>`;
+    s+=`<line x1="${xb}" y1="${bY-35}" x2="${xb}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1" stroke-dasharray="2,2"/>`;
+    s+=`<text x="${(xa+xb)/2}" y="${bY-38}" text-anchor="middle" font-size="8" fill="${udlCol}" font-family="JetBrains Mono,monospace">${wu.toFixed(2)}klf [${a}-${b}ft]</text>`;
+  } else if(t==='tri_inc'){
+    const wu0=1.2*get('D','adv-ti-D')+1.6*get('L','adv-ti-L');
+    const pts2=[[x1,bY-8],[x2,bY-36],[x2,bY-8]];
+    s+=`<polygon points="${pts2.map(p=>p.join(',')).join(' ')}" fill="${udlCol}" opacity="0.18"/>`;
+    s+=`<polyline points="${pts2.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${udlCol}" stroke-width="1.3"/>`;
+    for(let i=1;i<=6;i++){const px=x1+(x2-x1)*i/7;const h=30*(i/7);s+=`<line x1="${px}" y1="${bY-8-h}" x2="${px}" y2="${bY-8}" stroke="${udlCol}" stroke-width="0.9" marker-end="url(#ma)"/>`;}
+    s+=`<text x="${x2-5}" y="${bY-38}" text-anchor="end" font-size="8" fill="${udlCol}" font-family="JetBrains Mono,monospace">${wu0.toFixed(2)}klf</text>`;
+  } else if(t==='tri_dec'){
+    const wu0=1.2*get('D','adv-td-D')+1.6*get('L','adv-td-L');
+    const pts2=[[x1,bY-36],[x2,bY-8],[x1,bY-8]];
+    s+=`<polygon points="${pts2.map(p=>p.join(',')).join(' ')}" fill="${udlCol}" opacity="0.18"/>`;
+    s+=`<polyline points="${pts2.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${udlCol}" stroke-width="1.3"/>`;
+    for(let i=0;i<=5;i++){const px=x1+(x2-x1)*i/7;const h=30*(1-i/7);s+=`<line x1="${px}" y1="${bY-8-h}" x2="${px}" y2="${bY-8}" stroke="${udlCol}" stroke-width="0.9" marker-end="url(#ma)"/>`;}
+    s+=`<text x="${x1+5}" y="${bY-38}" font-size="8" fill="${udlCol}" font-family="JetBrains Mono,monospace">${wu0.toFixed(2)}klf</text>`;
+  } else if(t==='trap'){
+    const w1=1.6*get('w1','adv-tr-w1'), w2=1.6*get('w2','adv-tr-w2');
+    const h1=Math.min(30,w1*60), h2=Math.min(30,w2*60);
+    const pts2=[[x1,bY-8-h1],[x2,bY-8-h2],[x2,bY-8],[x1,bY-8]];
+    s+=`<polygon points="${pts2.map(p=>p.join(',')).join(' ')}" fill="${udlCol}" opacity="0.18"/>`;
+    s+=`<polyline points="${[pts2[0],pts2[1]].map(p=>p.join(',')).join(' ')}" fill="none" stroke="${udlCol}" stroke-width="1.3"/>`;
+    for(let i=0;i<=6;i++){const f=i/6;const px=x1+(x2-x1)*f;const h=h1+(h2-h1)*f;s+=`<line x1="${px}" y1="${bY-8-h}" x2="${px}" y2="${bY-8}" stroke="${udlCol}" stroke-width="0.9" marker-end="url(#ma)"/>`;}
+    s+=`<text x="${x1+4}" y="${bY-8-h1-5}" font-size="7.5" fill="${udlCol}" font-family="JetBrains Mono,monospace">${w1.toFixed(2)}</text>`;
+    s+=`<text x="${x2-4}" y="${bY-8-h2-5}" text-anchor="end" font-size="7.5" fill="${udlCol}" font-family="JetBrains Mono,monospace">${w2.toFixed(2)}</text>`;
+  } else if(t==='udl_overhang'){
+    const wu=1.6*get('L','adv-uo-L'), a=get('a','adv-uo-a');
+    const xov=toX(span+a);
+    const xov2=Math.min(xov, x2+60);
+    for(let x=x2;x<=xov2;x+=20) s+=`<line x1="${x}" y1="${bY-32}" x2="${x}" y2="${bY-8}" stroke="${ptCol}" stroke-width="1.2" marker-end="url(#mr)"/>`;
+    s+=`<line x1="${x2}" y1="${bY-33}" x2="${xov2}" y2="${bY-33}" stroke="${ptCol}" stroke-width="1.2"/>`;
+    s+=`<rect x="${x2}" y="${bY-6}" width="${xov2-x2}" height="12" rx="2" fill="${dark?'#5a5856':'#b8b4a8'}" opacity="0.5"/>`;
+    s+=`<text x="${(x2+xov2)/2}" y="${bY-36}" text-anchor="middle" font-size="8" fill="${ptCol}" font-family="JetBrains Mono,monospace">${wu.toFixed(2)}klf</text>`;
+  } else if(t==='pt_overhang'){
+    const Pu=1.6*get('L','adv-po-L'), a=get('a','adv-po-a');
+    const xov=Math.min(x2+Math.min(a,8)*(x2-x1)/span*0.5, x2+60);
+    s+=`<rect x="${x2}" y="${bY-6}" width="${xov-x2}" height="12" rx="2" fill="${dark?'#5a5856':'#b8b4a8'}" opacity="0.5"/>`;
+    s+=`<line x1="${xov}" y1="${bY-42}" x2="${xov}" y2="${bY-8}" stroke="${ptCol}" stroke-width="2.5" marker-end="url(#mr)"/>`;
+    s+=`<polygon points="${xov},${bY-42} ${xov-4},${bY-36} ${xov},${bY-31} ${xov+4},${bY-36}" fill="${ptCol}"/>`;
+    s+=`<text x="${xov}" y="${bY-46}" text-anchor="middle" font-size="8" fill="${ptCol}" font-family="JetBrains Mono,monospace">${Pu.toFixed(1)}k</text>`;
+  } else if(t==='moment_loc'){
+    const M0=get('M','adv-ml-M'), a=get('x','adv-ml-x');
+    const px=toX(a);
+    const r=16;
+    s+=`<path d="M${px-r},${bY-8} A${r},${r} 0 1,1 ${px+r},${bY-8}" fill="none" stroke="${momCol}" stroke-width="2"/>`;
+    s+=`<polygon points="${px+r},${bY-8} ${px+r-6},${bY-14} ${px+r+4},${bY-12}" fill="${momCol}"/>`;
+    s+=`<text x="${px}" y="${bY-32}" text-anchor="middle" font-size="8" font-weight="500" fill="${momCol}" font-family="JetBrains Mono,monospace">M=${M0.toFixed(0)}k·ft</text>`;
+    s+=`<line x1="${px}" y1="${bY-6}" x2="${px}" y2="${bY+10}" stroke="${momCol}" stroke-width="1" stroke-dasharray="2,2"/>`;
+  }
+  return s;
+}
+
 function updLoad(id,key,val){
   const l=loads.find(x=>x.id===id); if(l) l[key]=parseFloat(val)||0;
   updateCombo(); drawBeamDiagram();
+}
+
+// ── Load type popup menu ──
+function openLoadMenu(e){
+  e.stopPropagation();
+  const menu=el('load-type-menu');
+  menu.classList.toggle('open');
+}
+function closeLoadMenu(){
+  const menu=el('load-type-menu');
+  if(menu) menu.classList.remove('open');
+}
+function addAdvLoad(type){
+  closeLoadMenu();
+  const sel=el('adv-load-type');
+  if(sel){
+    sel.value=type;
+    onAdvLoadTypeChange();
+  }
+  const wrap=el('adv-load-wrap');
+  if(wrap) wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 // ═══ LOAD COMBINATIONS ═══
@@ -835,6 +1564,64 @@ function getLoadTotals(){
     if(l.type==='pt') pts.push({D:l.D||0,L:l.L||0,x:l.x||0});
   });
   return{D,L,Lr,S,pts};
+}
+
+function getAdvLoadsFromArray(span,effSup){
+  let Mu_add=0,Vu_add=0,wu_equiv=0,pts_add=[],defl_add_fns=[];
+  loads.filter(l=>l.type.startsWith('adv_')).forEach(l=>{
+    const t=l.type.slice(4);
+    const L=span;
+    if(t==='pt_single'){
+      const Pu=1.2*(l.D||0)+1.6*(l.L||0);
+      const a=Math.min(l.x||0,L),b=L-a;
+      Mu_add+=Pu*a*b/L; Vu_add+=Math.max(Pu*b/L,Pu*a/L);
+      pts_add.push({Pu,x:a,xIn:a*12});
+    } else if(t==='pt_double'){
+      const Pu1=1.6*(l.L||0),a1=Math.min(l.x||0,L);
+      const Pu2=1.6*(l.L2||0),a2=Math.min(l.x2||0,L);
+      const RA=Pu1*(L-a1)/L+Pu2*(L-a2)/L;
+      const M1=RA*a1, M2=RA*a2-Pu1*(a2>a1?a2-a1:0);
+      Mu_add+=Math.max(Math.abs(M1),Math.abs(M2));
+      Vu_add+=Math.max(RA,Pu1+Pu2-RA);
+      pts_add.push({Pu:Pu1,x:a1,xIn:a1*12},{Pu:Pu2,x:a2,xIn:a2*12});
+    } else if(t==='udl_full'){
+      const wu=1.2*(l.D||0)+1.6*(l.L||0);
+      Mu_add+=wu*L*L/8; Vu_add+=wu*L/2; wu_equiv+=wu;
+      defl_add_fns.push((EI,spanIn)=>5*wu/12*Math.pow(spanIn,4)/(384*EI));
+    } else if(t==='udl_partial'){
+      const wu=1.2*(l.D||0)+1.6*(l.L||0);
+      const a=l.a||0,b2=l.b||L;
+      const c=Math.min(a,b2),d2=Math.max(a,b2),wL=wu*(d2-c),xc=(c+d2)/2;
+      const RB=wL*xc/L,RA=wL-RB;
+      const xz=RA/wu; const Mz=(xz>=c&&xz<=d2)?RA*xz-wu*(xz-c)*(xz-c)/2:Math.max(RA*c,RA*d2-wu*(d2-c)*(d2-c)/2);
+      Mu_add+=Math.abs(Mz); Vu_add+=Math.max(RA,RB); wu_equiv+=wu*0.5;
+      defl_add_fns.push((EI,spanIn)=>5*wu/12*Math.pow(spanIn,4)/(384*EI)*0.9);
+    } else if(t==='tri_inc'){
+      const wu0=1.2*(l.D||0)+1.6*(l.L||0);
+      Mu_add+=wu0*L*L/9/Math.sqrt(3); Vu_add+=wu0*L/3; wu_equiv+=wu0/2;
+      defl_add_fns.push((EI,spanIn)=>wu0/12*Math.pow(spanIn,4)*0.01304/EI);
+    } else if(t==='tri_dec'){
+      const wu0=1.2*(l.D||0)+1.6*(l.L||0);
+      Mu_add+=wu0*L*L/9/Math.sqrt(3); Vu_add+=wu0*L/3; wu_equiv+=wu0/2;
+      defl_add_fns.push((EI,spanIn)=>wu0/12*Math.pow(spanIn,4)*0.01304/EI);
+    } else if(t==='trap'){
+      const w1=1.6*(l.w1||0),w2=1.6*(l.w2||0);
+      Mu_add+=(w1+w2)*L*L/8; Vu_add+=Math.max(L*(2*w1+w2)/6,L*(w1+2*w2)/6); wu_equiv+=(w1+w2)/2;
+      defl_add_fns.push((EI,spanIn)=>5*(w1+w2)/2/12*Math.pow(spanIn,4)/(384*EI));
+    } else if(t==='udl_overhang'){
+      const wu=1.6*(l.L||0),a=l.a||0;
+      Mu_add+=wu*a*a/2; Vu_add+=Math.abs(wu*a*(L+a/2)/L);
+      defl_add_fns.push((EI,spanIn)=>wu/12*a*a*spanIn*spanIn/(24*EI));
+    } else if(t==='pt_overhang'){
+      const Pu=1.6*(l.L||0),a=l.a||0;
+      Mu_add+=Pu*a; Vu_add+=Pu*(L+a)/L;
+      pts_add.push({Pu,x:L+a,xIn:(L+a)*12});
+    } else if(t==='moment_loc'){
+      const M0=l.M||0,a=Math.min(l.x||0,L);
+      Mu_add+=M0; Vu_add+=M0/L;
+    }
+  });
+  return{Mu_add,Vu_add,wu_equiv,pts_add,defl_add_fns};
 }
 function lrfdCombos(D,L,Lr,S){
   return[
@@ -893,7 +1680,7 @@ function getDeflection(wu,pts,spanIn,sup,EI){
   return Math.abs(d);
 }
 
-// ═══ BEAM SVG (Feature 3: support locations) ═══
+// ═══ BEAM SVG (support locations + custom ends + smart load labels) ═══
 function drawBeamDiagram(){
   const svg=el('beamsvg');
   const W=560,H=100,x1=70,x2=490,mid=(x1+x2)/2,bY=65;
@@ -904,65 +1691,169 @@ function drawBeamDiagram(){
   const supBval=Math.min(v('sup-b')||span,span);
   const toX=pos=>x1+(x2-x1)*(pos/span);
   const xa=toX(supA), xb=toX(supBval);
+
+  // Determine what icon to draw for each end
+  const customMode = el('sup-end-mode').value === 'custom';
+  const supL = customMode ? el('sup-left').value  : (SUP==='cant'||SUP==='fixed'||SUP==='propped' ? 'fixed' : 'pin');
+  const supR = customMode ? el('sup-right').value : (SUP==='fixed' ? 'fixed' : SUP==='cant' ? 'free' : 'roller');
+
+  // SVG colors — adapts for dark mode
+  const dark = document.body.classList.contains('dark');
+  const beamFill = dark ? '#5a5856' : '#b8b4a8';
+  const supDark  = dark ? '#c8c6c0' : '#3d3d3d';
+  const supLight = dark ? '#a0a09a' : '#5a5a5a';
+  const udlCol   = dark ? '#4a9fd4' : '#185FA5';
+  const ptCol    = dark ? '#e09a50' : '#7a4e0f';
+  const axisCol  = dark ? '#6a6866' : '#9a9894';
+  const lblBg    = dark ? '#1e1e1e' : '#ffffff';
+
   let s='';
+
+  // ── UDL ──
   if(wu>0){
-    for(let x=x1+10;x<=x2-10;x+=28) s+=`<line x1="${x}" y1="${bY-28}" x2="${x}" y2="${bY-8}" stroke="#185FA5" stroke-width="1.3" marker-end="url(#ma)"/>`;
-    s+=`<line x1="${x1+5}" y1="${bY-30}" x2="${x2-5}" y2="${bY-30}" stroke="#185FA5" stroke-width="1.3"/>`;
-    s+=`<text x="${mid}" y="${bY-34}" text-anchor="middle" font-size="9" fill="#185FA5" font-family="JetBrains Mono,monospace">wᵤ = ${wu.toFixed(3)} klf</text>`;
+    for(let x=x1+12;x<=x2-12;x+=26)
+      s+=`<line x1="${x}" y1="${bY-28}" x2="${x}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1.2" marker-end="url(#ma)"/>`;
+    s+=`<line x1="${x1+6}" y1="${bY-29}" x2="${x2-6}" y2="${bY-29}" stroke="${udlCol}" stroke-width="1.2"/>`;
+    // UDL label with background pill for readability
+    const lbl=`wᵤ=${wu.toFixed(2)}klf`;
+    const lw=lbl.length*5.4;
+    s+=`<rect x="${mid-lw/2-3}" y="${bY-44}" width="${lw+6}" height="11" rx="3" fill="${lblBg}" opacity="0.85"/>`;
+    s+=`<text x="${mid}" y="${bY-35}" text-anchor="middle" font-size="8.5" font-weight="500" fill="${udlCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
   }
-  pts.forEach(p=>{
-    const px=x1+(x2-x1)*(p.x/span);
-    const Pu=1.2*(p.D||0)+1.6*(p.L||0);
-    s+=`<line x1="${px}" y1="${bY-42}" x2="${px}" y2="${bY-8}" stroke="#7a4e0f" stroke-width="2" marker-end="url(#mr)"/>`;
-    s+=`<text x="${px+5}" y="${bY-28}" font-size="8" fill="#7a4e0f" font-family="JetBrains Mono,monospace">${Pu.toFixed(1)}k</text>`;
+
+  // ── POINT LOADS — smart vertical stagger to prevent overlap ──
+  // Sort by x position, then stagger labels vertically for nearby loads
+  const ptsSorted = [...pts].map((p,i)=>({...p,origIdx:i,px:x1+(x2-x1)*(Math.min(p.x,span)/span)}));
+  ptsSorted.sort((a,b)=>a.px-b.px);
+
+  // Assign stagger rows: if two loads are within 40px, offset label vertically
+  const MIN_GAP=40, rows=[];
+  ptsSorted.forEach((p,i)=>{
+    let row=0;
+    for(let j=i-1;j>=0;j--){
+      if(Math.abs(p.px-ptsSorted[j].px)<MIN_GAP && rows[j]===row){ row++; break; }
+    }
+    rows.push(row);
   });
-  s+=`<rect x="${x1}" y="${bY-6}" width="${x2-x1}" height="12" rx="2" fill="#b8b4a8"/>`;
-  // Left support
-  if(SUP==='cant'||SUP==='fixed'||SUP==='propped'){
-    s+=`<rect x="${xa-14}" y="${bY-18}" width="14" height="36" rx="2" fill="#3d3d3d"/>`;
-    for(let i=0;i<3;i++) s+=`<line x1="${xa-14}" y1="${bY-12+i*14}" x2="${xa-22}" y2="${bY-6+i*14}" stroke="#3d3d3d" stroke-width="1.2"/>`;
+  const ROW_H=13; // px per stagger row
+
+  ptsSorted.forEach((p,i)=>{
+    const Pu=1.2*(p.D||0)+1.6*(p.L||0);
+    if(Pu<=0) return;
+    const row=rows[i];
+    const arrowTop=bY-44-(wu>0?14:0)-(row*ROW_H);
+    const arrowBot=bY-8;
+    // Arrow line
+    s+=`<line x1="${p.px}" y1="${arrowTop+2}" x2="${p.px}" y2="${arrowBot}" stroke="${ptCol}" stroke-width="2" marker-end="url(#mr)"/>`;
+    // Diamond marker at top of arrow
+    s+=`<polygon points="${p.px},${arrowTop} ${p.px-4},${arrowTop+5} ${p.px},${arrowTop+10} ${p.px+4},${arrowTop+5}" fill="${ptCol}" opacity="0.9"/>`;
+    // Label pill — position left or right to avoid beam edges
+    const lbl=`${Pu.toFixed(1)}k`;
+    const lw=lbl.length*5.2+4;
+    let lx=p.px+6;
+    if(lx+lw>x2-5) lx=p.px-lw-4;
+    const ly=arrowTop+10;
+    s+=`<rect x="${lx-2}" y="${ly-8}" width="${lw+2}" height="10" rx="2" fill="${lblBg}" opacity="0.82"/>`;
+    s+=`<text x="${lx}" y="${ly}" font-size="8" font-weight="500" fill="${ptCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
+    // x-location tick below beam
+    s+=`<line x1="${p.px}" y1="${bY+6}" x2="${p.px}" y2="${bY+12}" stroke="${ptCol}" stroke-width="1" stroke-dasharray="2,2"/>`;
+    s+=`<text x="${p.px}" y="${bY+21}" text-anchor="middle" font-size="7" fill="${ptCol}" font-family="JetBrains Mono,monospace">${p.x}ft</text>`;
+  });
+
+  // ── Beam body ──
+  s+=`<rect x="${x1}" y="${bY-6}" width="${x2-x1}" height="12" rx="2" fill="${beamFill}"/>`;
+
+  // ── Left support ──
+  if(supL==='fixed'){
+    s+=`<rect x="${xa-14}" y="${bY-18}" width="14" height="36" rx="2" fill="${supDark}"/>`;
+    for(let i=0;i<3;i++) s+=`<line x1="${xa-14}" y1="${bY-12+i*14}" x2="${xa-22}" y2="${bY-6+i*14}" stroke="${supDark}" stroke-width="1.2"/>`;
+  } else if(supL==='roller'){
+    s+=`<polygon points="${xa},${bY+6} ${xa-12},${bY+22} ${xa+12},${bY+22}" fill="none" stroke="${supDark}" stroke-width="1.3"/>`;
+    s+=`<ellipse cx="${xa-8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="${supLight}" stroke-width="1.2"/>`;
+    s+=`<ellipse cx="${xa+8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="${supLight}" stroke-width="1.2"/>`;
   } else {
-    s+=`<polygon points="${xa},${bY+6} ${xa-12},${bY+22} ${xa+12},${bY+22}" fill="none" stroke="#3d3d3d" stroke-width="1.3"/>`;
-    s+=`<line x1="${xa-16}" y1="${bY+24}" x2="${xa+16}" y2="${bY+24}" stroke="#3d3d3d" stroke-width="1.5"/>`;
+    s+=`<polygon points="${xa},${bY+6} ${xa-12},${bY+22} ${xa+12},${bY+22}" fill="none" stroke="${supDark}" stroke-width="1.3"/>`;
+    s+=`<line x1="${xa-16}" y1="${bY+24}" x2="${xa+16}" y2="${bY+24}" stroke="${supDark}" stroke-width="1.5"/>`;
   }
-  if(supA>0) s+=`<text x="${xa}" y="${bY+38}" text-anchor="middle" font-size="7.5" fill="#185FA5" font-family="JetBrains Mono,monospace">${supA}ft</text>`;
-  // Right support
-  if(SUP==='fixed'){
-    s+=`<rect x="${xb}" y="${bY-18}" width="14" height="36" rx="2" fill="#3d3d3d"/>`;
-    for(let i=0;i<3;i++) s+=`<line x1="${xb+14}" y1="${bY-12+i*14}" x2="${xb+22}" y2="${bY-6+i*14}" stroke="#3d3d3d" stroke-width="1.2"/>`;
-  } else if(SUP==='cant'){}
-  else {
-    s+=`<polygon points="${xb},${bY+6} ${xb-12},${bY+22} ${xb+12},${bY+22}" fill="none" stroke="#5a5a5a" stroke-width="1.3"/>`;
-    s+=`<ellipse cx="${xb-8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="#5a5a5a" stroke-width="1.2"/>`;
-    s+=`<ellipse cx="${xb+8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="#5a5a5a" stroke-width="1.2"/>`;
+  if(supA>0) s+=`<text x="${xa}" y="${bY+36}" text-anchor="middle" font-size="7.5" fill="${udlCol}" font-family="JetBrains Mono,monospace">${supA}ft</text>`;
+
+  // ── Right support ──
+  if(supR==='free'){}
+  else if(supR==='fixed'){
+    s+=`<rect x="${xb}" y="${bY-18}" width="14" height="36" rx="2" fill="${supDark}"/>`;
+    for(let i=0;i<3;i++) s+=`<line x1="${xb+14}" y1="${bY-12+i*14}" x2="${xb+22}" y2="${bY-6+i*14}" stroke="${supDark}" stroke-width="1.2"/>`;
+  } else if(supR==='roller'){
+    s+=`<polygon points="${xb},${bY+6} ${xb-12},${bY+22} ${xb+12},${bY+22}" fill="none" stroke="${supLight}" stroke-width="1.3"/>`;
+    s+=`<ellipse cx="${xb-8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="${supLight}" stroke-width="1.2"/>`;
+    s+=`<ellipse cx="${xb+8}" cy="${bY+27}" rx="5" ry="5" fill="none" stroke="${supLight}" stroke-width="1.2"/>`;
+  } else {
+    s+=`<polygon points="${xb},${bY+6} ${xb-12},${bY+22} ${xb+12},${bY+22}" fill="none" stroke="${supLight}" stroke-width="1.3"/>`;
+    s+=`<line x1="${xb-16}" y1="${bY+24}" x2="${xb+16}" y2="${bY+24}" stroke="${supLight}" stroke-width="1.5"/>`;
   }
-  if(supBval<span) s+=`<text x="${xb}" y="${bY+38}" text-anchor="middle" font-size="7.5" fill="#185FA5" font-family="JetBrains Mono,monospace">${supBval.toFixed(1)}ft</text>`;
-  s+=`<line x1="${x1}" y1="${bY+40}" x2="${x2}" y2="${bY+40}" stroke="#9a9894" stroke-width="0.8"/>`;
-  s+=`<text x="${mid}" y="${bY+38}" text-anchor="middle" font-size="8" fill="#9a9894" font-family="JetBrains Mono,monospace">L = ${span} ${UNIT==='si'?'m':'ft'}</text>`;
+  if(supBval<span) s+=`<text x="${xb}" y="${bY+36}" text-anchor="middle" font-size="7.5" fill="${udlCol}" font-family="JetBrains Mono,monospace">${supBval.toFixed(1)}ft</text>`;
+
+  // ── Custom support end labels ──
+  if(customMode){
+    const lbl={'pin':'PIN','roller':'RLR','fixed':'FIX','free':'FREE'};
+    s+=`<text x="${xa}" y="${bY-2}" text-anchor="middle" font-size="7" fill="${udlCol}" font-family="JetBrains Mono,monospace" font-weight="500">${lbl[supL]||''}</text>`;
+    if(supR!=='free') s+=`<text x="${xb}" y="${bY-2}" text-anchor="middle" font-size="7" fill="${udlCol}" font-family="JetBrains Mono,monospace" font-weight="500">${lbl[supR]||''}</text>`;
+  }
+
+  // ── Span dimension line ──
+  s+=`<line x1="${x1}" y1="${bY+41}" x2="${x2}" y2="${bY+41}" stroke="${axisCol}" stroke-width="0.7"/>`;
+  s+=`<line x1="${x1}" y1="${bY+37}" x2="${x1}" y2="${bY+45}" stroke="${axisCol}" stroke-width="0.7"/>`;
+  s+=`<line x1="${x2}" y1="${bY+37}" x2="${x2}" y2="${bY+45}" stroke="${axisCol}" stroke-width="0.7"/>`;
+  s+=`<text x="${mid}" y="${bY+52}" text-anchor="middle" font-size="7.5" fill="${axisCol}" font-family="JetBrains Mono,monospace">L = ${span} ${UNIT==='si'?'m':'ft'}</text>`;
+
+  // ── Advanced load shape overlay (singleton preview) ──
+  const advT=el('adv-load-type').value;
+  if(advT!=='none') s=drawAdvLoadShape(s,advT,span,x1,x2,bY,udlCol,ptCol,dark,lblBg);
+
+  // ── Advanced loads stored in the loads array ──
+  loads.filter(l=>l.type.startsWith('adv_')).forEach(l=>{
+    s=drawAdvLoadShape(s,l.type.slice(4),span,x1,x2,bY,udlCol,ptCol,dark,lblBg,l);
+  });
+
   svg.innerHTML=`<defs>
-    <marker id="ma" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="#185FA5" stroke-width="1.5"/></marker>
-    <marker id="mr" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="#7a4e0f" stroke-width="1.5"/></marker>
+    <marker id="ma" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="${udlCol}" stroke-width="1.5"/></marker>
+    <marker id="mr" viewBox="0 0 6 6" refX="3" refY="6" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0L3,6L6,0" fill="none" stroke="${ptCol}" stroke-width="1.5"/></marker>
   </defs>${s}`;
+  // re-init drag after SVG rebuild
+  initPtDrag();
 }
 
 // ═══ CHARTS ═══
-function drawChart(canvasId,data,color,fillColor,unit,showMinMax=true){
+function drawChart(canvasId,data,colorKey,fillKey,unit,showMinMax=true){
   const c=el(canvasId); if(!c) return;
   c.width=c.parentElement.clientWidth-32||300;
   const ctx=c.getContext('2d'),w=c.width,h=c.height,pad=28;
+  const dark=document.body.classList.contains('dark');
+  // Resolve semantic color keys to actual colors
+  const colors={
+    blue: dark?'#4a9fd4':'#185FA5',
+    green: dark?'#5ab04a':'#2a5a17',
+    amber: dark?'#d4924a':'#854F0B',
+    'blue-fill': dark?'rgba(74,159,212,0.15)':'rgba(24,95,165,0.12)',
+    'green-fill': dark?'rgba(90,176,74,0.15)':'rgba(42,90,23,0.12)',
+    'amber-fill': dark?'rgba(212,146,74,0.12)':'rgba(133,79,11,0.1)',
+    rule: dark?'#3a3a3a':'#dddbd4',
+    text: dark?'#a8a6a0':'#5a5956',
+  };
+  const color=colors[colorKey]||colorKey;
+  const fillColor=colors[fillKey]||fillKey;
   ctx.clearRect(0,0,w,h);
   const mn=Math.min(...data),mx=Math.max(...data),rng=Math.max(Math.abs(mn),Math.abs(mx))||1;
-  const toY=v=>h/2-(v/rng)*(h/2-pad*0.8),toX=i=>pad+(i/(data.length-1))*(w-2*pad),zero=toY(0);
+  const toY=vv=>h/2-(vv/rng)*(h/2-pad*0.8),toX=i=>pad+(i/(data.length-1))*(w-2*pad),zero=toY(0);
   ctx.beginPath(); ctx.moveTo(toX(0),zero);
-  data.forEach((v,i)=>ctx.lineTo(toX(i),toY(v)));
+  data.forEach((vv,i)=>ctx.lineTo(toX(i),toY(vv)));
   ctx.lineTo(toX(data.length-1),zero); ctx.closePath();
   ctx.fillStyle=fillColor; ctx.fill();
-  ctx.strokeStyle='#dddbd4'; ctx.lineWidth=0.7;
+  ctx.strokeStyle=colors.rule; ctx.lineWidth=0.7;
   ctx.beginPath(); ctx.moveTo(pad,zero); ctx.lineTo(w-pad,zero); ctx.stroke();
   ctx.strokeStyle=color; ctx.lineWidth=1.8;
-  ctx.beginPath(); data.forEach((v,i)=>i===0?ctx.moveTo(toX(0),toY(v)):ctx.lineTo(toX(i),toY(v))); ctx.stroke();
+  ctx.beginPath(); data.forEach((vv,i)=>i===0?ctx.moveTo(toX(0),toY(vv)):ctx.lineTo(toX(i),toY(vv))); ctx.stroke();
   if(showMinMax){
-    ctx.fillStyle='#5a5956'; ctx.font='9px JetBrains Mono,monospace';
+    ctx.fillStyle=colors.text; ctx.font='9px JetBrains Mono,monospace';
     ctx.fillText(`max: ${mx.toFixed(2)} ${unit}`,pad+2,12);
     if(mn<-0.01) ctx.fillText(`min: ${mn.toFixed(2)} ${unit}`,pad+2,22);
   }
@@ -1065,17 +1956,29 @@ function runDesign(){
   const gc=govCombo(D,L,Lr,S);
   const wu=gc.w;
   const pts_f=pts.map(p=>({...p,Pu:1.2*(p.D||0)+1.6*(p.L||0),xIn:p.x*12}));
-  const{Mu,Vu,RA,RB}=getMV(wu,pts_f,span,SUP);
+  const effSup=getEffectiveSup(); // respects custom support ends
+  const{Mu:Mu0,Vu:Vu0,RA,RB}=getMV(wu,pts_f,span,effSup);
+
+  // Incorporate advanced load type contributions (singleton preview panel)
+  const adv=getAdvLoadMV(span,effSup);
+  // Also incorporate advanced loads stored in the loads array
+  const arrAdv=getAdvLoadsFromArray(span,effSup);
+  const Mu=Mu0+adv.Mu_add+arrAdv.Mu_add;
+  const Vu=Vu0+adv.Vu_add+arrAdv.Vu_add;
+  const pts_all=[...pts_f,...adv.pts_add,...arrAdv.pts_add];
+  const wu_all=wu+adv.wu_equiv+arrAdv.wu_equiv;
+
   let results={};
-  if(MAT==='wood') results=calcWood(span,wu,pts_f,Mu,Vu,gc);
-  else if(MAT==='steel') results=calcSteel(span,wu,pts_f,Mu,Vu,gc);
-  else results=calcConc(span,wu,pts_f,Mu,Vu,gc);
+  if(MAT==='wood') results=calcWood(span,wu_all,pts_all,Mu,Vu,gc,effSup);
+  else if(MAT==='steel') results=calcSteel(span,wu_all,pts_all,Mu,Vu,gc,effSup);
+  else results=calcConc(span,wu_all,pts_all,Mu,Vu,gc,effSup);
   lastResults=results;
 
   const[,tlR]=getDeflLimits();
   const spanIn=span*12, deflAllow=spanIn/tlR;
-  const EI=results.EI||1, wu_kpin=wu/12;
-  const defl=getDeflection(wu_kpin,pts_f,spanIn,SUP,EI);
+  const EI=results.EI||1, wu_kpin=wu_all/12;
+  const deflArr=arrAdv.defl_add_fns.reduce((sum,fn)=>sum+fn(EI,spanIn),0);
+  const defl=getDeflection(wu_kpin,pts_all,spanIn,effSup,EI)+getAdvLoadDefl(span,effSup,EI)+deflArr;
 
   el('r-phiMn').textContent=results.phiMn_display||'—';
   el('r-Mu').textContent=results.Mu_display||'—';
@@ -1083,12 +1986,16 @@ function runDesign(){
   setCheck('r-bend',results.bendOK);setCheck('r-shear',results.shearOK);
   setCheck('r-defl',results.deflOK);setCheck('r-bear',results.bearOK!==undefined?results.bearOK:true);
 
-  const{vs,ms}=buildVMArrays(wu,pts_f,span,SUP);
+  const{vs,ms}=buildVMArrays(wu_all,pts_all,span,effSup);
+  const dk=document.body.classList.contains('dark');
+  const sfdCol=dk?'#4a9fd4':'#185FA5';
+  const bmdCol=dk?'#5ab04a':'#2a5a17';
+  const dflCol=dk?'#d4924a':'#854F0B';
   setTimeout(()=>{
-    drawChart('sfd',vs,'#185FA5','rgba(24,95,165,0.12)','kips');
-    drawChart('bmd',ms,'#2a5a17','rgba(42,90,23,0.12)','k·ft');
+    drawChart('sfd',vs,sfdCol,dk?'rgba(74,159,212,0.18)':'rgba(24,95,165,0.12)','kips');
+    drawChart('bmd',ms,bmdCol,dk?'rgba(90,176,74,0.18)':'rgba(42,90,23,0.12)','k·ft');
     const da=vs.map((_,i)=>{const x=(i/vs.length)*spanIn;return-(5*wu_kpin*Math.pow(spanIn,4)/(384*EI))*(x/spanIn)*(1-(x/spanIn));});
-    drawChart('deflc',da,'#854F0B','rgba(133,79,11,0.1)','in');
+    drawChart('deflc',da,dflCol,dk?'rgba(212,146,74,0.15)':'rgba(133,79,11,0.1)','in');
   },30);
 
   const allOK=results.bendOK&&results.shearOK&&results.deflOK;
@@ -1114,12 +2021,13 @@ function runDesign(){
     </div>`;
 
   el('summary-area').innerHTML=buildSummary(results,Mu,Vu,defl,deflAllow,gc);
-  designMemory.record({mat:MAT,sup:SUP,span,sectionName:results.sectionName},results,[]);
+  designMemory.record({mat:MAT,sup:effSup,span,sectionName:results.sectionName},results,[]);
   showTab('summary',document.querySelectorAll('.rtab')[3]);
 }
 
 // ═══ CALC FUNCTIONS ═══
-function calcWood(span,wu,pts,Mu,Vu,gc){
+function calcWood(span,wu,pts,Mu,Vu,gc,effSup){
+  if(!effSup) effSup=SUP;
   const Fb=v('wFb'),Fv=v('wFv'),Fcp=v('wFcp'),E=v('wE');
   const CF=v('wCF')||1,lb=v('wlb'),lam=parseFloat(el('wlam').value);
   const sec=woodSecs[el('wsec').value]||woodSecs['4x14'];
@@ -1138,7 +2046,7 @@ function calcWood(span,wu,pts,Mu,Vu,gc){
   const spanIn=span*12, deflAllow=spanIn/tlR;
   const wIn=wu*1000/12, EI=E*sec.I;
   const pts_in=pts.map(p=>({...p,xIn:p.x*12}));
-  const defl=getDeflection(wIn,pts_in,spanIn,SUP,EI);
+  const defl=getDeflection(wIn,pts_in,spanIn,effSup,EI);
   const deflOK=defl<=deflAllow;
   const Vu_lb=Vu*1000, fcp=sec.b>0?Vu_lb/(sec.b*lb):0, bearOK=fcp<=Fcpn;
   const steps=[
@@ -1166,7 +2074,8 @@ function calcWood(span,wu,pts,Mu,Vu,gc){
   return{steps,bendOK,shearOK,deflOK,bearOK,phiMn_display:`${phiMn.toFixed(2)} k·ft`,Mu_display:`${Mu.toFixed(2)} k·ft`,phiMn_num:phiMn,phiVn_num:phiVn,EI,sectionName:`${secName} ${spName} ${grName}`};
 }
 
-function calcSteel(span,wu,pts,Mu,Vu,gc){
+function calcSteel(span,wu,pts,Mu,Vu,gc,effSup){
+  if(!effSup) effSup=SUP;
   const Fy=v('sFy'),Zx=v('sZx'),Sx=v('sSx'),Ix=v('sIx'),d=v('sd'),tw=v('stw'),bf=v('sbf'),tf=v('stf');
   const nom=el('ssec').value, E_s=29000;
   const lam_pf=0.38*Math.sqrt(E_s/Fy), bf_2tf=bf/(2*tf);
@@ -1176,7 +2085,7 @@ function calcSteel(span,wu,pts,Mu,Vu,gc){
   const Mu_kin=Mu*12, bendOK=Mu_kin<=phiMn_kin, shearOK=Vu<=phiVn;
   const EI=E_s*Ix, spanIn=span*12, deflAllow=spanIn/360;
   const pts_in=pts.map(p=>({...p,xIn:p.x*12}));
-  const defl=getDeflection(wu/12,pts_in,spanIn,SUP,EI), deflOK=defl<=deflAllow;
+  const defl=getDeflection(wu/12,pts_in,spanIn,effSup,EI), deflOK=defl<=deflAllow;
   const sigma=Mu_kin*(d/2)/Ix;
   const steps=[
     {type:'info',title:'Step 1 — LRFD load combination',math:`Governing: ${gc.label}\nwᵤ = ${wu.toFixed(4)} k/ft`,result:''},
@@ -1200,7 +2109,8 @@ function calcSteel(span,wu,pts,Mu,Vu,gc){
   return{steps,bendOK,shearOK,deflOK,bearOK:true,phiMn_display:`${phiMn.toFixed(2)} k·ft`,Mu_display:`${Mu.toFixed(2)} k·ft`,phiMn_num:phiMn,phiVn_num:phiVn,EI,sectionName:nom};
 }
 
-function calcConc(span,wu,pts,Mu,Vu,gc){
+function calcConc(span,wu,pts,Mu,Vu,gc,effSup){
+  if(!effSup) effSup=SUP;
   const fc=v('cfc'),fy=v('cfy'),phi=v('cphi'),bw=v('cbw'),h=v('ch'),d=v('cd'),As=v('cAs');
   const Mu_kin=Mu*12, beta1=fc<=4000?0.85:Math.max(0.65,0.85-0.05*(fc-4000)/1000);
   const a=As*(fy/1000)/(0.85*(fc/1000)*bw);
@@ -1213,7 +2123,7 @@ function calcConc(span,wu,pts,Mu,Vu,gc){
   const Ie=ratio*Ig+(1-ratio)*0.35*Ig, EI=Ec*Ie;
   const spanIn=span*12, deflAllow=spanIn/240;
   const pts_in=pts.map(p=>({...p,xIn:p.x*12}));
-  const defl=getDeflection(wu/12,pts_in,spanIn,SUP,EI), deflOK=defl<=deflAllow;
+  const defl=getDeflection(wu/12,pts_in,spanIn,effSup,EI), deflOK=defl<=deflAllow;
   const As_min=Math.max(3*Math.sqrt(fc)/fy*bw*d,200/fy*bw*d), asOK=As>=As_min;
   const steps=[
     {type:'info',title:'Step 1 — Factored loads (ACI 9.2)',math:`${gc.label}\nwᵤ = ${wu.toFixed(4)} k/ft`,result:''},
@@ -1235,16 +2145,82 @@ function calcConc(span,wu,pts,Mu,Vu,gc){
   return{steps,bendOK:bendOK&&asOK,shearOK,deflOK,bearOK:true,phiMn_display:`${phiMn.toFixed(2)} k·ft`,Mu_display:`${Mu.toFixed(2)} k·ft`,phiMn_num:phiMn,phiVn_num:phiVc,EI,sectionName:`${bw}"×${h}" RC Beam`};
 }
 
+// ═══ BEAM SETUP ═══
+function onSetupUnitsChange(){
+  const u=el('setup-units').value;
+  const cuf=el('custom-unit-fields');
+  if(cuf) cuf.className='custom-unit-fields'+(u==='custom'?' visible':'');
+  if(u==='us') setUnit('us');
+  else if(u==='si') setUnit('si');
+  updateSetupSummary();
+}
+function applyCustomUnits(){
+  updateSetupSummary();
+}
+function onSetupMatChange(){
+  const m=el('setup-mat').value;
+  const cmp=el('setup-custom-mat');
+  if(cmp) cmp.style.display=(m==='custom')?'':'none';
+  if(m!=='custom') setMat(m);
+  updateSetupSummary();
+}
+function onSetupSecChange(){
+  const s=el('setup-sec').value;
+  const csp=el('setup-custom-sec');
+  if(csp) csp.style.display=(s==='custom')?'':'none';
+}
+function onSetupSpanChange(){
+  const val=parseFloat(el('setup-span').value)||20;
+  el('span').value=val;
+  syncSlider(val);
+  updateSetupSummary();
+}
+function onSetupSupChange(){
+  const s=el('setup-sup').value;
+  const css=el('setup-custom-sup');
+  if(css) css.style.display=(s==='custom')?'':'none';
+  const supMap={ss:'ss',fixed:'fixed',cant:'cant',propped:'propped',overhang:'overhang'};
+  if(s!=='custom' && supMap[s]) setSup(supMap[s]);
+  updateSetupSummary();
+}
+function updateSetupSummary(){
+  const uSel=el('setup-units');
+  const mSel=el('setup-mat');
+  const sSel=el('setup-sup');
+  const span=el('setup-span');
+  const uv=el('ss-units'), mv=el('ss-mat'), sv=el('ss-span'), supv=el('ss-sup');
+  if(!uv) return;
+  const uLabels={us:'US Customary',si:'SI Metric',custom:'Custom'};
+  const mLabels={wood:'Wood',steel:'Steel',conc:'Concrete',custom:'Custom'};
+  const supLabels={ss:'Simply Supported',fixed:'Fixed–Fixed',cant:'Cantilever',propped:'Propped',overhang:'Overhang',custom:'Custom'};
+  const u=uSel?uSel.value:'us';
+  const lenU=u==='si'?'m':'ft';
+  uv.textContent=uLabels[u]||u;
+  mv.textContent=mLabels[mSel?mSel.value:'wood']||'Wood';
+  sv.textContent=(span?span.value:'20')+' '+lenU;
+  supv.textContent=supLabels[sSel?sSel.value:'ss']||'S.S.';
+  const slbl=el('setup-span-lbl');
+  if(slbl) slbl.textContent='Beam length ('+lenU+')';
+}
+function initBeamSetup(){
+  updateSetupSummary();
+}
+
 // ═══ INIT ═══
 addLoad('udl'); addLoad('udl');
 loads[0].D=0.2; loads[0].L=0; loads[1].D=0; loads[1].L=0.3;
 fillSteelSecs(); renderLoads(); updateCombo(); drawBeamDiagram();
 el('sup-b').value=el('span').value;
+updateAdvSliderMaxes();
+initPtDrag();
+initBeamSetup();
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#load-type-menu-wrap')) closeLoadMenu();
+});
 setTimeout(()=>{
-  drawChart('sfd',[0],'#185FA5','rgba(24,95,165,0.1)','kips',false);
-  drawChart('bmd',[0],'#2a5a17','rgba(42,90,23,0.1)','k·ft',false);
+  drawChart('sfd',[0],'blue','blue-fill','kips',false);
+  drawChart('bmd',[0],'green','green-fill','k·ft',false);
 },100);
 </script>
-
-
-</body></html>
+</body>
+</html>
