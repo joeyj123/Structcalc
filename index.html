@@ -269,7 +269,35 @@ body.dark .load-type-menu-item:hover{background:var(--blue-l);}
 
 .sup-loc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
 
-/* ── BEAM SETUP SECTION ── */
+/* ── GUIDE TAB ── */
+.guide-area{flex:1;overflow-y:auto;padding:16px;}
+.guide-hero{background:var(--ink);color:#fff;border-radius:var(--rl);padding:18px 20px;margin-bottom:14px;}
+.guide-hero-title{font-size:15px;font-weight:500;letter-spacing:-.01em;margin-bottom:4px;}
+.guide-hero-title em{font-family:'Instrument Serif',serif;font-style:italic;opacity:.65;}
+.guide-hero-sub{font-size:9px;opacity:.38;letter-spacing:.08em;text-transform:uppercase;}
+.guide-grid{display:flex;flex-direction:column;gap:10px;}
+.guide-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--rl);padding:13px 15px;}
+.guide-card-wide{}
+.guide-card-title{font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--rule);}
+.guide-body-text{font-size:10px;color:var(--ink2);line-height:1.65;margin-bottom:6px;}
+.guide-note{font-size:9px;color:var(--ink3);font-style:italic;margin-top:7px;line-height:1.5;}
+.guide-table{display:flex;flex-direction:column;gap:1px;}
+.guide-tr{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;padding:4px 0;border-bottom:1px solid var(--rule);font-size:10px;color:var(--ink2);align-items:baseline;}
+.guide-tr:last-child{border-bottom:none;}
+.guide-tr.guide-th{font-size:8px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding-bottom:5px;}
+.guide-tr:has(span:nth-child(3)){grid-template-columns:1fr 1.4fr 0.4fr;}
+.guide-steps{display:flex;flex-direction:column;gap:10px;}
+.guide-step{display:flex;gap:11px;align-items:flex-start;}
+.guide-step-num{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.guide-step-hd{font-size:11px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.guide-step-body{font-size:10px;color:var(--ink2);line-height:1.6;}
+.guide-tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.guide-tip{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:var(--ink2);line-height:1.55;}
+.guide-tip-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+body.dark .guide-hero{background:#0e0e0e;}
+body.dark .guide-step-num{background:var(--blue);}
+@media(max-width:700px){.guide-tips-grid{grid-template-columns:1fr;}}
+
 .setup-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;font-size:9px;font-weight:500;letter-spacing:.04em;background:var(--blue-l);color:var(--blue);border:1px solid var(--blue-m);margin-bottom:8px;}
 .setup-summary{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:9px;}
 .setup-sum-card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:5px 8px;}
@@ -842,13 +870,14 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
     <div class="rtab" onclick="showTab('results',this)">Results</div>
     <div class="rtab" onclick="showTab('steps',this)">Step-by-Step</div>
     <div class="rtab" onclick="showTab('summary',this)">Summary &amp; Suggestions</div>
+    <div class="rtab" onclick="showTab('guide',this)" style="margin-left:auto;">? Guide</div>
   </div>
 
   <!-- DIAGRAMS TAB -->
   <div class="rpanel active" id="tab-diagrams">
     <div class="diag-area">
       <div class="diag-card">
-        <div class="diag-title">Beam diagram — factored loads</div>
+        <div class="diag-title">Beam diagram — service loads shown, Pᵤ/wᵤ = LRFD factored values</div>
         <svg id="beamsvg" height="115" viewBox="0 0 560 115"></svg>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -905,6 +934,141 @@ sup{font-size:.72em;vertical-align:super;line-height:0;}
       </div>
     </div>
   </div>
+
+  <!-- GUIDE TAB -->
+  <div class="rpanel" id="tab-guide">
+    <div class="guide-area">
+
+      <div class="guide-hero">
+        <div class="guide-hero-title">StructCalc — How It Works</div>
+        <div class="guide-hero-sub">LRFD Beam Design · NDS 2018 · AISC 360-16 · ACI 318-19 · ASCE 7-16</div>
+      </div>
+
+      <div class="guide-grid">
+
+        <!-- WORKFLOW -->
+        <div class="guide-card guide-card-wide">
+          <div class="guide-card-title">The Workflow — 4 Steps</div>
+          <div class="guide-steps">
+            <div class="guide-step"><div class="guide-step-num">1</div><div><div class="guide-step-hd">Configure the beam</div><div class="guide-step-body">In the left panel, set your material (Wood, Steel, or Concrete), choose the cross-section, enter the span length, and pick the support condition. These control everything downstream.</div></div></div>
+            <div class="guide-step"><div class="guide-step-num">2</div><div><div class="guide-step-hd">Add loads</div><div class="guide-step-body">Press <strong>+ Add Load</strong> to open the load menu. Pick your load type, enter magnitudes (always enter service-level loads — the tool applies LRFD factors automatically), set the location, and press <strong>✓ Add Load to Beam</strong>. Repeat for every load.</div></div></div>
+            <div class="guide-step"><div class="guide-step-num">3</div><div><div class="guide-step-hd">Run the design</div><div class="guide-step-body">Press <strong>▶ RUN DESIGN</strong> in the top bar. The tool computes reactions, internal forces, and deflection, then checks every LRFD limit state for your material.</div></div></div>
+            <div class="guide-step"><div class="guide-step-num">4</div><div><div class="guide-step-hd">Read the results</div><div class="guide-step-body">The bottom strip shows instant pass/fail. The <strong>Results</strong> tab shows demand vs. capacity. The <strong>Step-by-Step</strong> tab shows every equation. The <strong>Summary</strong> tab explains what failed and what to change.</div></div></div>
+          </div>
+        </div>
+
+        <!-- LOADS -->
+        <div class="guide-card">
+          <div class="guide-card-title">Entering Loads</div>
+          <div class="guide-body-text">Always enter <strong>service-level loads</strong> — the actual force on the beam before any safety factors. StructCalc applies LRFD load factors automatically using ASCE 7-16 combinations.</div>
+          <div class="guide-table">
+            <div class="guide-tr guide-th"><span>What you enter</span><span>How it's factored</span></div>
+            <div class="guide-tr"><span>Dead load D</span><span>× 1.2 (in governing combo)</span></div>
+            <div class="guide-tr"><span>Live load L</span><span>× 1.6 (in governing combo)</span></div>
+            <div class="guide-tr"><span>Roof live L<sub>r</sub></span><span>× 1.6 or 0.5</span></div>
+            <div class="guide-tr"><span>Snow S</span><span>× 1.6 or 0.5</span></div>
+          </div>
+          <div class="guide-note">The diagram shows your service value and the factored Pᵤ/wᵤ in parentheses so you can see both at once.</div>
+        </div>
+
+        <!-- LOAD TYPES -->
+        <div class="guide-card">
+          <div class="guide-card-title">Load Types</div>
+          <div class="guide-table">
+            <div class="guide-tr"><span><strong>Point Load</strong></span><span>Single concentrated force at any location x</span></div>
+            <div class="guide-tr"><span><strong>Two Point Loads</strong></span><span>Two separate concentrated forces at x₁ and x₂</span></div>
+            <div class="guide-tr"><span><strong>UDL — Full</strong></span><span>Uniform load over the entire span</span></div>
+            <div class="guide-tr"><span><strong>UDL — Partial</strong></span><span>Uniform load from start a to end b along the span</span></div>
+            <div class="guide-tr"><span><strong>Triangular (inc.)</strong></span><span>Load that ramps from 0 at left to peak at right</span></div>
+            <div class="guide-tr"><span><strong>Triangular (dec.)</strong></span><span>Load that ramps from peak at left to 0 at right</span></div>
+            <div class="guide-tr"><span><strong>Trapezoidal</strong></span><span>Different intensities at each end; use for hydrostatic or soil pressure</span></div>
+            <div class="guide-tr"><span><strong>Overhang loads</strong></span><span>Point or UDL applied past the right support on a cantilever extension</span></div>
+            <div class="guide-tr"><span><strong>Moment Load</strong></span><span>Applied moment at any point; positive = clockwise</span></div>
+          </div>
+        </div>
+
+        <!-- SUPPORT CONDITIONS -->
+        <div class="guide-card">
+          <div class="guide-card-title">Support Conditions</div>
+          <div class="guide-table">
+            <div class="guide-tr"><span><strong>S.S. (pin–roller)</strong></span><span>Vertical reactions at both ends. Beam is free to rotate and expand. Most common floor beam case.</span></div>
+            <div class="guide-tr"><span><strong>Cantilever</strong></span><span>Fixed at one end, free at the other. Moment reaction at the fixed end.</span></div>
+            <div class="guide-tr"><span><strong>Fixed–Fixed</strong></span><span>Fully restrained rotation at both ends. Reduces mid-span moment significantly.</span></div>
+            <div class="guide-tr"><span><strong>Propped</strong></span><span>Fixed at one end, pinned at the other.</span></div>
+            <div class="guide-tr"><span><strong>Overhang</strong></span><span>Simply supported with a projection past one support.</span></div>
+          </div>
+          <div class="guide-note">You can also set exact support locations along the span using the numeric inputs in the Beam Geometry section.</div>
+        </div>
+
+        <!-- LRFD CHECKS -->
+        <div class="guide-card">
+          <div class="guide-card-title">What Gets Checked (LRFD)</div>
+          <div class="guide-body-text">LRFD requires: <strong>demand ≤ φ × nominal capacity</strong> for every limit state. φ is a resistance factor less than 1.0 that accounts for variability in material and fabrication.</div>
+          <div class="guide-table">
+            <div class="guide-tr guide-th"><span>Check</span><span>Requirement</span><span>φ</span></div>
+            <div class="guide-tr"><span>Bending</span><span>Mᵤ ≤ φMₙ</span><span>0.90</span></div>
+            <div class="guide-tr"><span>Shear</span><span>Vᵤ ≤ φVₙ</span><span>0.75–1.00</span></div>
+            <div class="guide-tr"><span>Deflection</span><span>Δ ≤ L/360 (live) or L/240 (total)</span><span>—</span></div>
+            <div class="guide-tr"><span>Bearing (wood)</span><span>fс⊥ ≤ φF'c⊥</span><span>0.90</span></div>
+            <div class="guide-tr"><span>Min. steel (conc.)</span><span>Aₛ ≥ Aₛ,min</span><span>—</span></div>
+          </div>
+        </div>
+
+        <!-- KEY VARIABLES -->
+        <div class="guide-card">
+          <div class="guide-card-title">Key Variables at a Glance</div>
+          <div class="guide-table">
+            <div class="guide-tr"><span><strong>Mᵤ</strong></span><span>Factored bending moment demand (kip·ft)</span></div>
+            <div class="guide-tr"><span><strong>φMₙ</strong></span><span>Design bending capacity (kip·ft)</span></div>
+            <div class="guide-tr"><span><strong>Vᵤ</strong></span><span>Factored shear demand (kips)</span></div>
+            <div class="guide-tr"><span><strong>φVₙ</strong></span><span>Design shear capacity (kips)</span></div>
+            <div class="guide-tr"><span><strong>Δ</strong></span><span>Maximum computed deflection (inches)</span></div>
+            <div class="guide-tr"><span><strong>Zₓ</strong></span><span>Plastic section modulus — controls steel Mₙ</span></div>
+            <div class="guide-tr"><span><strong>Sₓ</strong></span><span>Elastic section modulus — used for stress checks</span></div>
+            <div class="guide-tr"><span><strong>Iₓ</strong></span><span>Moment of inertia — controls stiffness and deflection</span></div>
+            <div class="guide-tr"><span><strong>Fᵧ</strong></span><span>Steel yield strength (ksi) — A992 = 50 ksi</span></div>
+            <div class="guide-tr"><span><strong>Fᵦ</strong></span><span>Wood reference bending stress (psi) — from NDS Supp. T4A</span></div>
+            <div class="guide-tr"><span><strong>f'c</strong></span><span>Concrete compressive strength (psi)</span></div>
+            <div class="guide-tr"><span><strong>Aₛ</strong></span><span>Area of tension steel in concrete beam (in²)</span></div>
+            <div class="guide-tr"><span><strong>EI</strong></span><span>Flexural rigidity — product of modulus and moment of inertia</span></div>
+          </div>
+        </div>
+
+        <!-- MATERIALS -->
+        <div class="guide-card">
+          <div class="guide-card-title">Materials — What the Tool Uses</div>
+          <div class="guide-body-text"><strong>Wood (NDS 2018)</strong> — Reference design values from NDS Supplement Table 4A. LRFD format conversion factors KF and φ from NDS Tables 2.3.5/2.3.6. Time effect factor λ from Appendix N. Select species and grade; adjust CF, CM, Ct if needed in the Advanced panel.</div>
+          <div class="guide-body-text" style="margin-top:7px;"><strong>Steel (AISC 360-16)</strong> — Compact section flexure per Chapter F2: φMₙ = 0.9FyZx. Shear per Chapter G2.1: φVₙ = 1.0 × 0.6Fy × Aw. Section properties from AISC Shapes Database v15.0.</div>
+          <div class="guide-body-text" style="margin-top:7px;"><strong>Concrete (ACI 318-19)</strong> — Rectangular stress block (ACI 22.2). β₁ per 22.2.2.3. Ec per 19.2.2.1. Deflection via effective Ie method (ACI 24.2). Minimum steel per 9.6.1.2.</div>
+        </div>
+
+        <!-- DIAGRAMS -->
+        <div class="guide-card">
+          <div class="guide-card-title">Reading the Diagrams</div>
+          <div class="guide-table">
+            <div class="guide-tr"><span><strong>Beam diagram</strong></span><span>Shows your loads visually. Service value shown first; factored Pᵤ/wᵤ in smaller text below. Arrow direction = load direction.</span></div>
+            <div class="guide-tr"><span><strong>Shear V(x)</strong></span><span>Internal shear force along the beam. Positive = upward on left face. Crosses zero at location of max moment.</span></div>
+            <div class="guide-tr"><span><strong>Moment M(x)</strong></span><span>Internal bending moment. Positive = sagging (tension on bottom). Peak value = Mᵤ used for design.</span></div>
+            <div class="guide-tr"><span><strong>Deflection Δ(x)</strong></span><span>Estimated elastic deflection. Compared to L/360 (live) and L/240 (total) limits unless you set a custom limit.</span></div>
+          </div>
+        </div>
+
+        <!-- TIPS -->
+        <div class="guide-card guide-card-wide">
+          <div class="guide-card-title">Quick Tips</div>
+          <div class="guide-tips-grid">
+            <div class="guide-tip"><div class="guide-tip-icon">💡</div><div><strong>Section not passing?</strong> Check the Summary &amp; Suggestions tab — it tells you exactly which limit state governs and what to change.</div></div>
+            <div class="guide-tip"><div class="guide-tip-icon">📐</div><div><strong>Deflection failing?</strong> Depth matters most. Doubling beam depth reduces deflection by a factor of 8 (Δ ∝ 1/d³).</div></div>
+            <div class="guide-tip"><div class="guide-tip-icon">🔧</div><div><strong>Multiple load types</strong> can be combined. Add a UDL for self-weight plus a point load for a column above — the tool sums all contributions.</div></div>
+            <div class="guide-tip"><div class="guide-tip-icon">📏</div><div><strong>Custom deflection limits</strong> are available in the Beam Geometry section — useful for sensitive floors, glass, or equipment supports.</div></div>
+            <div class="guide-tip"><div class="guide-tip-icon">🌗</div><div><strong>Dark mode</strong> is available via the toggle in the top bar. All diagrams and charts adapt automatically.</div></div>
+            <div class="guide-tip"><div class="guide-tip-icon">⚠️</div><div><strong>This tool is for educational use.</strong> All designs must be verified by a licensed structural engineer before construction.</div></div>
+          </div>
+        </div>
+
+      </div><!-- /guide-grid -->
+    </div><!-- /guide-area -->
+  </div><!-- /tab-guide -->
 
 </div><!-- /right -->
 </div><!-- /body -->
@@ -1451,20 +1615,24 @@ function drawAdvLoadShape(s, t, span, x1, x2, bY, udlCol, ptCol, dark, lblBg, lo
   const momCol=dark?'#5ab04a':'#2a5a17';
 
   if(t==='pt_single'){
+    const Pserv=get('D','adv-pt1-D')+get('L','adv-pt1-L');
     const Pu=1.2*get('D','adv-pt1-D')+1.6*get('L','adv-pt1-L');
     const a=get('x','adv-pt1-x'), px=toX(a);
     s+=`<line x1="${px}" y1="${bY-50}" x2="${px}" y2="${bY-8}" stroke="${ptCol}" stroke-width="2.5" marker-end="url(#mr)" data-drag-id="adv1" style="cursor:ew-resize;"/>`;
     s+=`<polygon points="${px},${bY-50} ${px-5},${bY-42} ${px},${bY-37} ${px+5},${bY-42}" fill="${ptCol}"/>`;
-    const lbl=`Pu=${Pu.toFixed(1)}k@${a}ft`;
-    s+=`<rect x="${px-lbl.length*2.7}" y="${bY-64}" width="${lbl.length*5.4}" height="11" rx="2" fill="${lblBg}" opacity="0.88"/>`;
-    s+=`<text x="${px}" y="${bY-55}" text-anchor="middle" font-size="8" font-weight="500" fill="${ptCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
+    const lbl=`${Pserv.toFixed(1)}k`;
+    const lbl2=`Pᵤ=${Pu.toFixed(1)}k`;
+    const lw=Math.max(lbl.length,lbl2.length)*5.4+4;
+    s+=`<rect x="${px-lw/2-2}" y="${bY-67}" width="${lw+4}" height="19" rx="2" fill="${lblBg}" opacity="0.88"/>`;
+    s+=`<text x="${px}" y="${bY-57}" text-anchor="middle" font-size="8" font-weight="500" fill="${ptCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
+    s+=`<text x="${px}" y="${bY-49}" text-anchor="middle" font-size="7" fill="${ptCol}" opacity="0.7" font-family="JetBrains Mono,monospace">${lbl2}</text>`;
   } else if(t==='pt_double'){
-    const pairs=loadObj?[{Pu:1.6*(loadObj.L||0),a:loadObj.x||0},{Pu:1.6*(loadObj.L2||0),a:loadObj.x2||0}]:[{Pu:1.6*gfEl('adv-pt2a-L'),a:gfEl('adv-pt2a-x')},{Pu:1.6*gfEl('adv-pt2b-L'),a:gfEl('adv-pt2b-x')}];
-    pairs.forEach(({Pu,a},i)=>{
+    const pairs=loadObj?[{Pserv:(loadObj.L||0),Pu:1.6*(loadObj.L||0),a:loadObj.x||0},{Pserv:(loadObj.L2||0),Pu:1.6*(loadObj.L2||0),a:loadObj.x2||0}]:[{Pserv:gfEl('adv-pt2a-L'),Pu:1.6*gfEl('adv-pt2a-L'),a:gfEl('adv-pt2a-x')},{Pserv:gfEl('adv-pt2b-L'),Pu:1.6*gfEl('adv-pt2b-L'),a:gfEl('adv-pt2b-x')}];
+    pairs.forEach(({Pserv,Pu,a},i)=>{
       const px=toX(a), yOff=i*13;
       s+=`<line x1="${px}" y1="${bY-50+yOff}" x2="${px}" y2="${bY-8}" stroke="${ptCol}" stroke-width="2" marker-end="url(#mr)"/>`;
       s+=`<polygon points="${px},${bY-50+yOff} ${px-4},${bY-44+yOff} ${px},${bY-39+yOff} ${px+4},${bY-44+yOff}" fill="${ptCol}"/>`;
-      s+=`<text x="${px+6}" y="${bY-42+yOff}" font-size="7.5" fill="${ptCol}" font-family="JetBrains Mono,monospace">${Pu.toFixed(1)}k</text>`;
+      s+=`<text x="${px+6}" y="${bY-42+yOff}" font-size="7.5" fill="${ptCol}" font-family="JetBrains Mono,monospace">${Pserv.toFixed(1)}k (Pᵤ=${Pu.toFixed(1)}k)</text>`;
     });
   } else if(t==='udl_full'){
     const wu=1.2*get('D','adv-uf-D')+1.6*get('L','adv-uf-L');
@@ -1709,16 +1877,15 @@ function drawBeamDiagram(){
 
   let s='';
 
-  // ── UDL ──
   if(wu>0){
+    const wserv=(D+L);
     for(let x=x1+12;x<=x2-12;x+=26)
       s+=`<line x1="${x}" y1="${bY-28}" x2="${x}" y2="${bY-8}" stroke="${udlCol}" stroke-width="1.2" marker-end="url(#ma)"/>`;
     s+=`<line x1="${x1+6}" y1="${bY-29}" x2="${x2-6}" y2="${bY-29}" stroke="${udlCol}" stroke-width="1.2"/>`;
-    // UDL label with background pill for readability
-    const lbl=`wᵤ=${wu.toFixed(2)}klf`;
-    const lw=lbl.length*5.4;
+    const lbl=`w=${wserv.toFixed(2)}klf (wᵤ=${wu.toFixed(2)}klf)`;
+    const lw=lbl.length*5.0;
     s+=`<rect x="${mid-lw/2-3}" y="${bY-44}" width="${lw+6}" height="11" rx="3" fill="${lblBg}" opacity="0.85"/>`;
-    s+=`<text x="${mid}" y="${bY-35}" text-anchor="middle" font-size="8.5" font-weight="500" fill="${udlCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
+    s+=`<text x="${mid}" y="${bY-35}" text-anchor="middle" font-size="8" font-weight="500" fill="${udlCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
   }
 
   // ── POINT LOADS — smart vertical stagger to prevent overlap ──
@@ -1738,24 +1905,23 @@ function drawBeamDiagram(){
   const ROW_H=13; // px per stagger row
 
   ptsSorted.forEach((p,i)=>{
+    const Pserv=(p.D||0)+(p.L||0);
     const Pu=1.2*(p.D||0)+1.6*(p.L||0);
     if(Pu<=0) return;
     const row=rows[i];
     const arrowTop=bY-44-(wu>0?14:0)-(row*ROW_H);
     const arrowBot=bY-8;
-    // Arrow line
     s+=`<line x1="${p.px}" y1="${arrowTop+2}" x2="${p.px}" y2="${arrowBot}" stroke="${ptCol}" stroke-width="2" marker-end="url(#mr)"/>`;
-    // Diamond marker at top of arrow
     s+=`<polygon points="${p.px},${arrowTop} ${p.px-4},${arrowTop+5} ${p.px},${arrowTop+10} ${p.px+4},${arrowTop+5}" fill="${ptCol}" opacity="0.9"/>`;
-    // Label pill — position left or right to avoid beam edges
-    const lbl=`${Pu.toFixed(1)}k`;
-    const lw=lbl.length*5.2+4;
+    const lbl=`${Pserv.toFixed(1)}k`;
+    const lbl2=`Pᵤ=${Pu.toFixed(1)}k`;
+    const lw=Math.max(lbl.length,lbl2.length)*5.2+4;
     let lx=p.px+6;
     if(lx+lw>x2-5) lx=p.px-lw-4;
     const ly=arrowTop+10;
-    s+=`<rect x="${lx-2}" y="${ly-8}" width="${lw+2}" height="10" rx="2" fill="${lblBg}" opacity="0.82"/>`;
+    s+=`<rect x="${lx-2}" y="${ly-8}" width="${lw+2}" height="19" rx="2" fill="${lblBg}" opacity="0.82"/>`;
     s+=`<text x="${lx}" y="${ly}" font-size="8" font-weight="500" fill="${ptCol}" font-family="JetBrains Mono,monospace">${lbl}</text>`;
-    // x-location tick below beam
+    s+=`<text x="${lx}" y="${ly+9}" font-size="7" fill="${ptCol}" opacity="0.7" font-family="JetBrains Mono,monospace">${lbl2}</text>`;
     s+=`<line x1="${p.px}" y1="${bY+6}" x2="${p.px}" y2="${bY+12}" stroke="${ptCol}" stroke-width="1" stroke-dasharray="2,2"/>`;
     s+=`<text x="${p.px}" y="${bY+21}" text-anchor="middle" font-size="7" fill="${ptCol}" font-family="JetBrains Mono,monospace">${p.x}ft</text>`;
   });
@@ -2207,8 +2373,6 @@ function initBeamSetup(){
 }
 
 // ═══ INIT ═══
-addLoad('udl'); addLoad('udl');
-loads[0].D=0.2; loads[0].L=0; loads[1].D=0; loads[1].L=0.3;
 fillSteelSecs(); renderLoads(); updateCombo(); drawBeamDiagram();
 el('sup-b').value=el('span').value;
 updateAdvSliderMaxes();
